@@ -192,7 +192,7 @@ h3.coll{display:flex;align-items:center;gap:8px;margin:18px 0 10px;font-size:16p
 .gate[hidden]{display:none}
 .gbox{width:min(360px,100%);display:grid;gap:12px;justify-items:center;text-align:center;color:#fff}
 .gbox svg{width:84px;height:84px}.gbox h1{color:#fff;font-size:44px}.gsub{margin:0 0 10px;font-weight:800;color:#e2d9ff}
-.gbox .b3{width:100%}.gbox #gLogin{background:#fff;color:#5a3fd8;box-shadow:0 4px 0 #c9bcff}.gbox #gLogin:disabled{opacity:.7}.gbox .b3.ghost{background:transparent;color:#fff;border:2px solid rgb(255 255 255 / .5);box-shadow:none}.gbox .b3[hidden]{display:none}.gmsg{min-height:1.5em;font-size:14px;font-weight:700;color:#fff;margin:4px 0 0}
+.gbox .b3{width:100%}.gbox #gLogin{background:#fff;color:#5a3fd8;box-shadow:0 4px 0 #c9bcff}.gbox #gLogin:disabled{opacity:.7}.gbox .b3.ghost{background:transparent;color:#fff;border:2px solid rgb(255 255 255 / .5);box-shadow:none}.gbox .b3[hidden]{display:none}.gbox #gReq{background:#ffc83d;color:#3b2a00;box-shadow:0 4px 0 #c99a1a}.gmsg{min-height:1.5em;font-size:14px;font-weight:700;color:#fff;margin:4px 0 0}
 .hero.mini{padding:16px 18px 16px;margin:4px 0 8px}.hero.mini h1{font-size:24px;margin:2px 72px 12px 0}.hero.mini .hmoon{width:48px;height:48px;right:20px;top:12px;box-shadow:-12px 8px 0 0 var(--moon)}
 .sec-t{font-size:14px;color:var(--sub);font-weight:800;margin:18px 4px 8px}
 .hlist{display:grid;gap:10px}
@@ -210,6 +210,13 @@ h3.coll{display:flex;align-items:center;gap:8px;margin:18px 0 10px;font-size:16p
 .hmore{width:48px;flex:none;border-left:2px solid var(--line);color:var(--sub);font-size:26px;font-weight:800;line-height:1}
 .hpinch{margin:-6px 8px 2px;background:light-dark(#ffe3ea,#3a1726);color:light-dark(#b0193f,#ff9ab4);border-radius:0 0 14px 14px;padding:8px 10px 8px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:800;flex-wrap:wrap}
 .hpinch button{background:var(--moon);color:#3a2a00;border-radius:10px;padding:0 12px;min-height:36px;font-weight:800;box-shadow:0 3px 0 var(--moond);white-space:nowrap;font-size:13px}
+.hic{font-style:normal;display:inline-block;margin-right:6px;font-size:1.05em;line-height:1}
+.icons{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.icons label{position:relative}.icons input{position:absolute;opacity:0;inset:0}.icons span{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-size:22px}.icons input:checked+span{border-color:var(--acc,#7c5cff);background:#efeaff;box-shadow:0 0 0 2px #7c5cff55}.icons input:focus-visible+span{outline:3px solid #7c5cff}.icons .none{font-size:12px;font-weight:800;color:var(--sub)}
+.qr{display:block;width:220px;height:220px;margin:4px auto 10px;border-radius:12px}
+.codebox{font-size:34px;font-weight:900;letter-spacing:.18em;text-align:center;padding:14px;border:2px dashed var(--line);border-radius:18px;margin:8px 0 12px;user-select:all}
+.linkbox{font-size:13px;word-break:break-all;background:#f4f1fb;border-radius:12px;padding:10px 12px;margin:0 0 10px;user-select:all}
+.reqcard{background:#fff7e0;border:2px solid #f5d27a;border-radius:18px;padding:12px 14px;margin:0 0 14px}.reqcard h2{margin:0 0 8px;font-size:16px}
+.req{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0}.req span{flex:1 1 160px;font-size:14px;word-break:break-all}
 details.opt{margin-top:18px}details.opt summary{cursor:pointer;color:var(--sub);font-size:13px;font-weight:800;padding:8px 4px;min-height:36px}details.opt .mainsel{margin:6px 0 0}
 #sTick{display:none}.hpinch.solo{margin:14px 0 0;border-radius:14px;align-items:center}.hpinch.solo span{display:grid;gap:2px}.hpinch.solo small{font-weight:700;font-size:12px;opacity:.85}
 .mnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.mnav b{font-size:17px}
@@ -284,6 +291,1261 @@ const WD='日月火水木金土';
 const fmtDate=s=>{const [y,m,d]=s.split('-').map(Number);return `${m}月${d}日（${WD[new Date(y,m-1,d).getDay()]}）`};
 const safe=s=>String(s).replace(/[^A-Za-z0-9_\-~:@+]/g,'_');
 const COLORS=['#ff5d8f','#7b6cf6','#22b3a6','#f5a524','#4aa3ff','#c46bd8'];
+const ICONS=['💪','✏️','📚','🏃','🚶','🧘','💧','😴','🥗','🦷','🧹','💰','⚖️','🔤','🎸','🎹','🎨','💻','☀️','🌙','❤️','🌱'];
+const ico=h=>ICONS.includes(h?.icon)?`<i class="hic" aria-hidden="true">${h.icon}</i>`:'';
+const GCH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';const mkCode=()=>Array.from({length:6},()=>GCH[Math.floor(Math.random()*GCH.length)]).join('');
+const invUrl=c=>location.origin+location.pathname+'?g='+c;
+const invText=(c,g)=>'Rutiaのグループ「'+(g?.name||'')+'」に参加しよう！\nグループコード：'+c+'\n'+invUrl(c);
+/* QR Code generator: Copyright (c) 2009 Kazuhiko Arase, MIT license (via qrcode-terminal) */
+const QRGen=(()=>{const M={};const req=n=>M[n.replace("./","")];
+(()=>{M["QRMode"]= {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+})();
+(()=>{var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+M["QRMath"]= QRMath;
+
+})();
+(()=>{M["QRMaskPattern"]= {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+})();
+(()=>{M["QRErrorCorrectLevel"]= {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+})();
+(()=>{var QRMode = req('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+M["QR8bitByte"]= QR8bitByte;
+
+})();
+(()=>{function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+M["QRBitBuffer"]= QRBitBuffer;
+
+})();
+(()=>{var QRMath = req('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+M["QRPolynomial"]= QRPolynomial;
+
+})();
+(()=>{var QRErrorCorrectLevel = req('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+M["QRRSBlock"]= QRRSBlock;
+
+})();
+(()=>{var QRMode = req('./QRMode');
+var QRPolynomial = req('./QRPolynomial');
+var QRMath = req('./QRMath');
+var QRMaskPattern = req('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+M["QRUtil"]= QRUtil;
+
+})();
+(()=>{//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = req('./QR8bitByte');
+var QRUtil = req('./QRUtil');
+var QRPolynomial = req('./QRPolynomial');
+var QRRSBlock = req('./QRRSBlock');
+var QRBitBuffer = req('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+M["index"]= QRCode;
+
+})();
+const Q=M.index,L=M.QRErrorCorrectLevel;return t=>{const q=new Q(-1,L.M);q.addData(t);q.make();return q}})();
+
+function qrSvg(t){try{const q=QRGen(t),n=q.getModuleCount(),m=4;let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c+m} ${r+m}h1v1h-1z`;return `<svg class="qr" viewBox="0 0 ${n+m*2} ${n+m*2}" role="img" aria-label="招待リンクのQRコード" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#2a2340"/></svg>`}catch(x){return ''}}
 const col=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:COLORS[1];
 const MILES=[[3,20],[7,50],[14,100],[30,200],[60,300],[100,500],[150,600],[200,800],[365,1500],[500,2000],[730,2500],[1000,3000],[1825,5000],[3650,10000]];
 const THEMES=[{id:'moon',n:'月夜の部屋',p:0,w:['#352b66','#54428a'],f:['#8b6c9f','#5f4776'],b:'#2a2150',fr:'#c9b8ee',g:'#17133b'},
@@ -335,7 +1597,7 @@ const pinch=m=>Object.values(m.habits||{}).some(h=>h.unit!=='週'&&!h.grad&&(+h.
 
 let db=null,user=null,myId=null,privRef=null,pubRef=null,local=false,isOwn=false;
 let me={habits:{},joined:[],claimed:{},owned:[],hidden:[],nick:'',extra:0,redeemed:[],helpWeek:''};
-let members={},groups={},cheers=[],names={},asked=new Set();
+let members={},groups={},cheers=[],names={},asked=new Set(),reqs=[],gLoaded=false;
 let tab='today',curGroup=null,popId=null,live=null,delArm=null;
 let lastSeen=0;try{lastSeen=+localStorage.getItem('tz_seen')||0}catch(e){}
 
@@ -365,7 +1627,7 @@ if(saved.length){save();setTimeout(()=>toast(`お休みチケットで「${saved
 function earned(){let n=me.extra||0;for(const h of Object.values(me.habits))n+=realStamps(h)*10;for(const k in me.claimed)n+=+me.claimed[k]||0;return n}
 const spent=()=>me.owned.reduce((a,id)=>a+(ITEMS.find(i=>i.id===id)?.p||0),0)+(me.ticketSpent||0)+(me.themes||[]).reduce((a,id)=>a+(THEMES.find(t=>t.id===id)?.p||0),0);
 const coins=()=>earned()-spent();
-function pub(){const habits={};let tro=0;for(const h of Object.values(me.habits)){if(h.grad)tro++;if(!h.groups?.length)continue;const recent=[],fr=[];let last='';for(let i=0;i<14;i++){const d=addDays(today(),-i);if(h.days[d])recent.push(d);else if(h.free?.[d])fr.push(d);if(!last&&bridged(h,d))last=d}const s=streak(h);habits[h.id]={title:h.title,desc:h.desc||'',color:h.color,groups:h.groups,streak:s,unit:unit(h),best:Math.max(h.best||0,s),total:total(h),recent,free:fr,last,asOf:today(),vstreak:vStreak(h),vtotal:vTotal(h),vlast:(()=>{for(let i=0;i<14;i++){const d=addDays(today(),-i);if(isV(h,d)||h.free?.[d]||inBreak(h,d))return d}return''})(),grad:h.grad||'',until:h.until||'',start:startOf(h),brk:brkNow(h)?.to||''}}return{nick:me.nick||'',joined:me.joined,owned:me.owned,hidden:me.hidden,discord:me.discord&&typeof me.discord==='object'?{id:me.discord.id||'',done:me.discord.done!==false,remind:!!me.discord.remind}:{done:true,remind:false,id:''},colors:me.colors||{},theme:me.theme||'moon',equip:me.equip||{},wallp:me.wallp||'plain',floorp:me.floorp||'plain',tro,habits,at:Date.now()}}
+function pub(){const habits={};let tro=0;for(const h of Object.values(me.habits)){if(h.grad)tro++;if(!h.groups?.length)continue;const recent=[],fr=[];let last='';for(let i=0;i<14;i++){const d=addDays(today(),-i);if(h.days[d])recent.push(d);else if(h.free?.[d])fr.push(d);if(!last&&bridged(h,d))last=d}const s=streak(h);habits[h.id]={title:h.title,icon:ICONS.includes(h.icon)?h.icon:'',desc:h.desc||'',color:h.color,groups:h.groups,streak:s,unit:unit(h),best:Math.max(h.best||0,s),total:total(h),recent,free:fr,last,asOf:today(),vstreak:vStreak(h),vtotal:vTotal(h),vlast:(()=>{for(let i=0;i<14;i++){const d=addDays(today(),-i);if(isV(h,d)||h.free?.[d]||inBreak(h,d))return d}return''})(),grad:h.grad||'',until:h.until||'',start:startOf(h),brk:brkNow(h)?.to||''}}return{nick:me.nick||'',joined:me.joined,owned:me.owned,hidden:me.hidden,discord:me.discord&&typeof me.discord==='object'?{id:me.discord.id||'',done:me.discord.done!==false,remind:!!me.discord.remind}:{done:true,remind:false,id:''},colors:me.colors||{},theme:me.theme||'moon',equip:me.equip||{},wallp:me.wallp||'plain',floorp:me.floorp||'plain',tro,habits,at:Date.now()}}
 const nameOf=id=>(id===myId&&me.nick)||members[id]?.nick||names[id]||(id===myId?'わたし':'メンバー');
 const avColor=id=>{let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;return COLORS[h%COLORS.length]};
 const ago=t=>{const s=(Date.now()-t)/1000;if(s<60)return'たった今';if(s<3600)return Math.floor(s/60)+'分前';if(s<86400)return Math.floor(s/3600)+'時間前';return Math.floor(s/86400)+'日前'};
@@ -434,7 +1696,7 @@ if(isW(h)){const c=wkCount(h,wkStart(today()))+(on?0:1);return{n:Math.min(c,per(
 if(k==='streak')return{n:streak(h)+(on?0:1),l:'日連続'};if(k==='ver')return{n:vStreak(h)+(on?0:1),l:'公式'};
 if(k==='total')return{n:total(h)+(on?0:1),l:'回目'};return{n:Math.max(dayNo(h),0),l:'日目'}}
 function hrow(h,rest){const on=!!h.days[today()],c=col(h.color),dn=dayNo(h);
-return `<div class="hrow ${on?'on':''} ${rest?'rest':''} ${popId===h.id?'pop':''}" style="--c:${c}"><button class="hbtn" data-act="stamp" data-id="${esc(h.id)}" aria-pressed="${on}" ${dn<1?'disabled':''}><span class="hck">${on?CHK2:''}</span><span class="htx"><b>${esc(h.title)}</b><small>${esc(subline(h))}</small></span>${dn<1?'':(()=>{const d=dotNum(h);return `<span class="hnum"><small>${on?'今日で':'押すと'}</small><b>${d.n}</b><i>${d.l}</i></span>`})()}</button><button class="hmore" data-act="detail" data-id="${esc(h.id)}" aria-label="${esc(h.title)}のくわしい画面">›</button></div>
+return `<div class="hrow ${on?'on':''} ${rest?'rest':''} ${popId===h.id?'pop':''}" style="--c:${c}"><button class="hbtn" data-act="stamp" data-id="${esc(h.id)}" aria-pressed="${on}" ${dn<1?'disabled':''}><span class="hck">${on?CHK2:''}</span><span class="htx"><b>${ico(h)}${esc(h.title)}</b><small>${esc(subline(h))}</small></span>${dn<1?'':(()=>{const d=dotNum(h);return `<span class="hnum"><small>${on?'今日で':'押すと'}</small><b>${d.n}</b><i>${d.l}</i></span>`})()}</button><button class="hmore" data-act="detail" data-id="${esc(h.id)}" aria-label="${esc(h.title)}のくわしい画面">›</button></div>
 ${canGrad(h)?`<button class="gradbtn" data-act="grad" data-id="${esc(h.id)}" style="margin:-2px 0 4px">${gradLabel(h)}</button>`:''}`}
 function hpinch(h){const a=!local&&myAsk(h),left=askLeft();return `<div class="hpinch solo" style="--c:${col(h.color)}"><span>昨日がぬけてる…<small>ひみつの機能：その日のうちに友達がたすけてくれたら、連続がつながります</small></span>${local?'':a?`<b>${answered(a.id)?'たすけてもらえた！':'おねがい中…'}</b>`:left>0?`<button data-act="ask" data-id="${esc(h.id)}">友達におねがい（あと${left}回）</button>`:'<b>今月のおねがいは使い切り</b>'}</div>`}
 
@@ -453,14 +1715,26 @@ ${hs.length?`<details class="opt"><summary>表示の設定</summary><div class="
 ${gr.length?`<p class="sec-t">卒業した習慣</p><div class="list">${gr.map(h=>`<div class="grad">${TROPHY}<div data-act="detail" data-id="${esc(h.id)}"><b>${esc(h.title)}</b><span class="small mute">${fmtDate(h.grad)}に卒業・通算${total(h)}回</span></div><button class="btn line" data-act="ungrad" data-id="${esc(h.id)}">再開</button></div>`).join('')}</div>`:''}`}
 
 function mh(id,hid,h){const s=liveStreak(h),c=col(h.color),likes=cheers.filter(x=>x.k==='like'&&x.to===id&&x.hid===hid),liked=likes.some(x=>x.from===myId&&x.date===today()),cm=cheers.filter(x=>x.k==='c'&&x.to===id&&x.hid===hid).length,r=h.recent||[],fr=Array.isArray(h.free)?h.free:[],u=h.unit==='週'?'週':'日';
-return `<div class="mh" style="--c:${c}"><div class="mht"><b>${esc(h.title)}${h.grad?' <span class="tag">卒業</span>':''}${/^\d{4}-\d{2}-\d{2}$/.test(h.start||'')&&!h.grad?(daysTo(h.start)>0?` <span class="tag day">${md(h.start)}スタート</span>`:` <span class="tag day">${1-daysTo(h.start)}日目</span>`):''}${/^\d{4}-\d{2}-\d{2}$/.test(h.brk||'')?` <span class="tag br">お休み中（〜${md(h.brk)}）</span>`:''}${h.until&&/^\d{4}-\d{2}-\d{2}$/.test(h.until)?' '+dlTag(h):''}</b>${(()=>{const hv=h.vtotal!==undefined,vs=hv?(String(h.vlast||'')>=addDays(today(),-1)?(+h.vstreak||0):0):0,vt=+h.vtotal||0,T=+h.total||0;return `<span>${me.main==='streak'?`${flame(s)}${s}${u}連続・通算${T}回`:`通算${T}回・${flame(s)}${s}${u}連続`}</span></div>${hv?`<p class="mdesc"><i class="vb">公式</i>うちRutia公式 ${vs}${u}連続・${vt}回${vs===s&&vt===T?'（ぜんぶ公式）':''}</p>`:''}`})()}${h.desc?`<p class="mdesc">${esc(h.desc)}</p>`:''}${week(d=>r.includes(d)?'d':fr.includes(d)?'f':'')}
+return `<div class="mh" style="--c:${c}"><div class="mht"><b>${ico(h)}${esc(h.title)}${h.grad?' <span class="tag">卒業</span>':''}${/^\d{4}-\d{2}-\d{2}$/.test(h.start||'')&&!h.grad?(daysTo(h.start)>0?` <span class="tag day">${md(h.start)}スタート</span>`:` <span class="tag day">${1-daysTo(h.start)}日目</span>`):''}${/^\d{4}-\d{2}-\d{2}$/.test(h.brk||'')?` <span class="tag br">お休み中（〜${md(h.brk)}）</span>`:''}${h.until&&/^\d{4}-\d{2}-\d{2}$/.test(h.until)?' '+dlTag(h):''}</b>${(()=>{const hv=h.vtotal!==undefined,vs=hv?(String(h.vlast||'')>=addDays(today(),-1)?(+h.vstreak||0):0):0,vt=+h.vtotal||0,T=+h.total||0;return `<span>${me.main==='streak'?`${flame(s)}${s}${u}連続・通算${T}回`:`通算${T}回・${flame(s)}${s}${u}連続`}</span></div>${hv?`<p class="mdesc"><i class="vb">公式</i>うちRutia公式 ${vs}${u}連続・${vt}回${vs===s&&vt===T?'（ぜんぶ公式）':''}</p>`:''}`})()}${h.desc?`<p class="mdesc">${esc(h.desc)}</p>`:''}${week(d=>r.includes(d)?'d':fr.includes(d)?'f':'')}
 <div class="acts">${id===myId?`<span class="small mute" style="align-self:center">いいね ${likes.length}</span>`:`<button class="like ${liked?'on':''}" data-act="like" data-to="${esc(id)}" data-id="${esc(hid)}" aria-pressed="${liked}">${HEART}${likes.length}</button>`}<button data-act="comments" data-to="${esc(id)}" data-id="${esc(hid)}">コメント ${cm}</button></div></div>`}
 const mdata=id=>id===myId?pub():(members[id]||{});
 
+function reqCard(){return `<section class="reqcard"><h2>使わせてほしいおねがい（${reqs.length}件）</h2>${reqs.map(r=>`<div class="req"><span><b>${esc(r.name||'名前なし')}</b><br><small>${esc(r.email||'')}</small></span><button class="btn acc b3 sm" data-act="reqok" data-id="${esc(r.id)}">許可する</button><button class="btn line b3 sm" data-act="reqno" data-id="${esc(r.id)}">見送る</button></div>`).join('')}</section>`}
+async function gCode(gid){const g=groups[gid];if(!g)return'';if(typeof g.code==='string'&&g.code.length===6)return g.code;if(g.by!==myId)return'';let c=mkCode();const used=new Set(Object.values(groups).map(x=>x.code));while(used.has(c))c=mkCode();try{await db.doc('groups/'+gid).set({name:g.name,by:g.by,at:g.at||Date.now(),webhook:g.webhook||'',code:c});g.code=c;return c}catch(x){return''}}
+async function openGInvite(){const g=groups[curGroup];if(!g)return;const c=await gCode(curGroup);
+if(!c){openSheet('友達をさそう',`<p>このグループの招待コードは、グループを作った人（${esc(nameOf(g.by))}）がこの画面を開くと作られます。作った人に聞いてみてね。</p>`);return}
+const u=invUrl(c);openSheet('友達をさそう',`<p class="small mute" style="margin:0 0 8px">コードとリンクをまとめて送れます。開いた人は「${esc(g.name)}」に入れます。${isOwn?'':'まだRutiaを使っていない人は、管理者の許可のあとで使えるようになります。'}</p>
+<div class="codebox" aria-label="グループコード">${esc(c)}</div>
+<div class="row"><button class="btn acc" data-act="gshare" data-id="${esc(c)}">コードとリンクを送る</button><button class="btn line" data-act="gcopy" data-id="${esc(c)}">コピー</button></div>
+<details class="opt" open><summary>その場でQRコードを読み取ってもらう</summary>${qrSvg(u)}<p class="small mute" style="margin:0;text-align:center">スマホのカメラで読み取ると、招待リンクが開きます</p></details>
+<div class="linkbox" style="margin-top:10px">${esc(u)}</div>
+<p class="small mute" style="margin:12px 0 0">まだRutiaを使っていない友達がリンクを開くと、「使わせてほしい」というおねがいが管理者に届きます。許可されると、そのままこのグループに入ります。</p>`)}
+function joinByCode(raw){const c=String(raw||'').toUpperCase().replace(/[^A-Z0-9]/g,'');const g=Object.values(groups).find(x=>x.code===c);if(!g||c.length!==6){toast('そのコードのグループが見つかりませんでした');return false}
+if(!me.joined.includes(g.id)){me.joined.push(g.id);save();toast('「'+g.name+'」に参加しました')}else toast('もう参加しています');curGroup=g.id;tab='groups';closeSheet();render();return true}
+function pendingJoin(){let c='';try{c=localStorage.getItem('rutia_join')||''}catch(x){}if(!c||!gLoaded)return;try{localStorage.removeItem('rutia_join')}catch(x){}joinByCode(c)}
 function vGroups(){
 if(local)return `<section class="head"><h1>グループ</h1></section><div class="empty">この画面ではみんなとの共有が使えません。ログインするとグループ機能が使えます。</div><button class="b3" data-act="login" style="width:100%;margin-top:14px">ログインする</button>`;
 const mine=me.joined.filter(g=>groups[g]);if(!mine.includes(curGroup))curGroup=mine[0]||null;
-const others=Object.values(groups).filter(g=>!me.joined.includes(g.id));
 const cnt=g=>Object.values(members).filter(m=>(m.joined||[]).includes(g)).length;
 let body='';
 if(curGroup){const ids=Object.keys(members).filter(i=>i!==myId&&(members[i].joined||[]).includes(curGroup));ids.unshift(myId);
@@ -472,13 +1746,12 @@ body=`<section class="gsum"><p class="date">今日のみんな</p><h2>${act.leng
 <div class="list">${info.map(x=>{const mx=x.hs.reduce((a,[,h])=>Math.max(a,liveStreak(h)),0);
 return `<article class="gcard2"><header data-act="member" data-id="${esc(x.id)}">${ring(x)}<div class="gname"><b>${esc(nameOf(x.id))}${x.id===myId?'（自分）':''}</b><small>${x.n?(x.d===x.n?'今日ぜんぶできた！':x.d?`今日 ${x.d}/${x.n}`:'今日はまだ'):'共有中の習慣なし'}</small></div><span class="gfl">${flame(mx)}${mx}</span><span class="see">›</span></header>
 ${x.hs.map(([hid,h])=>{const on=(h.recent||[]).includes(today()),S=liveStreak(h),u=h.unit==='週'?'週':'日',likes=cheers.filter(c=>c.k==='like'&&c.to===x.id&&c.hid===hid),liked=likes.some(c=>c.from===myId&&c.date===today());
-return `<div class="gh ${on?'on':''}" style="--c:${col(h.color)}"><span class="hck sm">${on?CHK2:''}</span><span class="ghx"><b>${esc(h.title)}</b><small>${on?'今日やった！':'まだ'} · ${S}${u}連続</small></span>${x.id===myId?`<span class="gl">${HEART}${likes.length}</span>`:`<button class="like gl ${liked?'on':''}" data-act="like" data-to="${esc(x.id)}" data-id="${esc(hid)}" aria-pressed="${liked}" aria-label="${esc(h.title)}にいいね">${HEART}${likes.length}</button>`}</div>`}).join('')}</article>`}).join('')}</div>
+return `<div class="gh ${on?'on':''}" style="--c:${col(h.color)}"><span class="hck sm">${on?CHK2:''}</span><span class="ghx"><b>${ico(h)}${esc(h.title)}</b><small>${on?'今日やった！':'まだ'} · ${S}${u}連続</small></span>${x.id===myId?`<span class="gl">${HEART}${likes.length}</span>`:`<button class="like gl ${liked?'on':''}" data-act="like" data-to="${esc(x.id)}" data-id="${esc(hid)}" aria-pressed="${liked}" aria-label="${esc(h.title)}にいいね">${HEART}${likes.length}</button>`}</div>`}).join('')}</article>`}).join('')}</div>
 <p class="small mute" style="margin:10px 4px 0">名前をタップすると、その人の部屋・1週間の記録・コメントが見られます。</p>
-<div class="row" style="margin-top:14px"><button class="btn line" data-act="leave" data-id="${esc(curGroup)}">${delArm==='g'+curGroup?'本当に抜ける？':'このグループを抜ける'}</button>${groups[curGroup]?.by===myId?`<button class="btn line" data-act="hook">Discord通知の設定${okHook(groups[curGroup]?.webhook)?'（設定ずみ）':''}</button>`:''}</div>`}
-return `<section class="head"><h1>グループ</h1><div class="row"><button class="ghost" data-act="profile">表示名：${esc(nameOf(myId))}</button>${isOwn?'<button class="ghost" data-act="invite">友達を招待</button>':''}</div></section>${askList()}${openAsks().length?'<h2>メンバー</h2>':''}
-${mine.length?`<div class="chips">${mine.map(g=>`<button class="chip ${g===curGroup?'on':''}" data-act="grp" data-id="${esc(g)}">${esc(groups[g].name)}</button>`).join('')}</div>${body}`:'<div class="empty">まだグループに入っていません。作るか、下のグループに参加しよう。<br>自分の習慣は「共有するグループ」を選んだものだけ見えます。</div>'}
-<button class="add" data-act="newgroup">＋ グループを作る</button>
-${others.length?`<h2>参加できるグループ</h2><div class="list">${others.map(g=>`<div class="join"><b>${esc(g.name)}</b><span>${cnt(g.id)}人</span><button class="btn" data-act="join" data-id="${esc(g.id)}">参加</button></div>`).join('')}</div>`:''}`}
+<div class="row" style="margin-top:14px"><button class="btn acc" data-act="ginvite">友達をさそう</button><button class="btn line" data-act="leave" data-id="${esc(curGroup)}">${delArm==='g'+curGroup?'本当に抜ける？':'このグループを抜ける'}</button>${groups[curGroup]?.by===myId?`<button class="btn line" data-act="hook">Discord通知の設定${okHook(groups[curGroup]?.webhook)?'（設定ずみ）':''}</button>`:''}</div>`}
+return `<section class="head"><h1>グループ</h1><div class="row"><button class="ghost" data-act="profile">表示名：${esc(nameOf(myId))}</button>${isOwn?`<button class="ghost" data-act="invite">友達を招待${reqs.length?`（${reqs.length}）`:''}</button>`:''}</div></section>${isOwn&&reqs.length?reqCard():''}${askList()}${openAsks().length?'<h2>メンバー</h2>':''}
+${mine.length?`<div class="chips">${mine.map(g=>`<button class="chip ${g===curGroup?'on':''}" data-act="grp" data-id="${esc(g)}">${esc(groups[g].name)}</button>`).join('')}</div>${body}`:'<div class="empty">まだグループに入っていません。グループを作るか、友達にもらった招待リンク・グループコードで参加しよう。<br>自分の習慣は「共有するグループ」を選んだものだけ見えます。</div>'}
+<div class="row" style="margin-top:14px"><button class="add" data-act="newgroup" style="flex:1;margin:0">＋ グループを作る</button><button class="add" data-act="codejoin" style="flex:1;margin:0">コードで参加</button></div>`}
 
 const BASE=[{id:'frame',n:'フォトフレーム',p:25},{id:'books',n:'積み本',p:25},{id:'rug',n:'まるいラグ',p:30,t:1},{id:'cushion',n:'ふわふわクッション',p:35,t:1},{id:'plant',n:'観葉植物',p:40},{id:'clock',n:'壁時計',p:45},{id:'hang',n:'ハンギングプラント',p:45},{id:'lamp',n:'スタンドライト',p:50},{id:'lights',n:'ガーランド',p:60},{id:'pointe',n:'トウシューズ',p:60},{id:'poster',n:'バレエのポスター',p:70},{id:'curtain',n:'レースのカーテン',p:70,t:1},{id:'shelf',n:'本棚',p:80},{id:'fish',n:'金魚鉢',p:90},{id:'mirror',n:'ロココの鏡',p:110},{id:'bed',n:'ふかふかベッド',p:120,t:1},{id:'cat',n:'ねこ',p:150},{id:'scope',n:'天体望遠鏡',p:180},{id:'ball',n:'ミラーボール',p:200},{id:'chand',n:'シャンデリア',p:250},{id:'proj',n:'星空プロジェクター',p:400}];
 const COLL=[{id:'sea',n:'海の底コレクション',items:[{id:'anchor',n:'いかりの額',s:'poster',p:60},{id:'coral',n:'サンゴ',s:'plant',p:70},{id:'shelllamp',n:'貝殻ランプ',s:'lamp',p:90},{id:'treasure',n:'宝箱',s:'fish',p:120},{id:'jelly',n:'クラゲのモビール',s:'ball',p:150},{id:'turtle',n:'ウミガメ',s:'cat',p:200}]},
@@ -605,16 +1878,19 @@ let tt=null;function toast(msg,gift){const t=$('#toast');t.innerHTML=(gift?GIFT:
 function habitForm(h){const g=me.joined.filter(x=>groups[x]);const c=h?.color||COLORS[Object.keys(me.habits).length%COLORS.length];
 return `<form data-form="habit" data-id="${esc(h?.id||'')}">
 <label>なにを続ける？<input type="text" name="title" maxlength="40" required value="${esc(h?.title||'')}" placeholder="例：英単語を10個おぼえる"></label>
+<div><b style="font-size:14px">マーク</b><div class="icons" role="radiogroup" aria-label="マーク"><label><input type="radio" name="icon" value="" ${ICONS.includes(h?.icon)?'':'checked'}><span class="none">なし</span></label>${ICONS.map(x=>`<label><input type="radio" name="icon" value="${x}" ${h?.icon===x?'checked':''} aria-label="マーク ${x}"><span>${x}</span></label>`).join('')}</div></div>
+<div><b style="font-size:14px">ペース</b><div class="seg"><label><input type="radio" name="mode" value="day" ${h?.mode!=='week'?'checked':''}><span>毎日</span></label><label><input type="radio" name="mode" value="week" ${h?.mode==='week'?'checked':''}><span>週に◯回</span></label><select name="per" aria-label="週の回数">${[1,2,3,4,5,6].map(v=>`<option value="${v}" ${v===(+h?.per||3)?'selected':''}>週${v}回</option>`).join('')}</select></div><p class="small mute" style="margin:6px 0 0">週に◯回は、月曜〜日曜で回数を達成すると「1週連続」になります</p></div>
+<div><b style="font-size:14px">色</b><div class="colors" style="margin-top:6px">${COLORS.map(x=>`<label style="--c:${x}"><input type="radio" name="color" value="${x}" ${x===c?'checked':''} aria-label="色 ${x}"><span></span></label>`).join('')}</div></div>
+${g.length?`<div><b style="font-size:14px">共有するグループ</b><small class="mute" style="display:block;font-size:12px">チェックなしは自分だけ</small><div class="checks" style="margin-top:6px">${g.map(x=>`<label><input type="checkbox" name="groups" value="${esc(x)}" ${h?.groups?.includes(x)?'checked':''}>${esc(groups[x].name)}</label>`).join('')}</div></div>`:''}
+<details class="opt more"${h?' open':''}><summary>くわしく設定する（ルール・はじめる日・引き継ぎ・ゴール・数値の目標・期限）</summary><div class="list" style="gap:14px;margin-top:8px">
 <label>内容・ルール<small>あとからいつでも変えられます</small><textarea name="desc" maxlength="300" placeholder="例：通勤中にアプリで。休日は5個でOK">${esc(h?.desc||'')}</textarea></label>
 <label>大きく見せるもの<small>ホームとシェア画像でいちばん目立たせる数字。やる気が出るものは人それぞれなので、習慣ごとに選べます</small><select name="show">${[['','表示の設定に合わせる'],['streak','連続日数'],['total','通算回数（積み重ね）'],['months','続けた期間（◯か月）'],['goal','数値の目標（体重など）'],['ver','公式記録']].map(([v,l])=>`<option value="${v}" ${(h?.show||'')===v?'selected':''}>${l}</option>`).join('')}</select></label>
 <label>はじめる日<small>未来の日付にすると、その日からスタート。「◯日目」はこの日から数えます</small><input type="date" name="start" value="${esc(h?(startOf(h)):today())}"></label>
-<div><b style="font-size:14px">ペース</b><div class="seg"><label><input type="radio" name="mode" value="day" ${h?.mode!=='week'?'checked':''}><span>毎日</span></label><label><input type="radio" name="mode" value="week" ${h?.mode==='week'?'checked':''}><span>週に◯回</span></label><select name="per" aria-label="週の回数">${[1,2,3,4,5,6].map(v=>`<option value="${v}" ${v===(+h?.per||3)?'selected':''}>週${v}回</option>`).join('')}</select></div><p class="small mute" style="margin:6px 0 0">週に◯回は、月曜〜日曜で回数を達成すると「1週連続」になります</p></div>
 <div><b style="font-size:14px">引き継ぎ（アプリを使う前の分）</b><p class="small mute" style="margin:4px 0 8px">すでに続けていた分があれば。あとから思い出したら、いつでもここを直せます。日ごとに入れたいときは、くわしい画面の「過去の記録を入れる」から。</p><div class="two"><label>連続<small>${'毎日なら日数、週◯回なら週数'}</small><input type="number" name="init" min="0" max="3650" inputmode="numeric" value="${h?.init||0}"></label><label>通算（回）<small>これまでやった回数</small><input type="number" name="initTotal" min="0" max="36500" inputmode="numeric" value="${h?.initTotal||0}"></label></div></div>
 <label>ゴール<small>決めた回数に届いたら「卒業」してトロフィーに。ずっと続けたいものは卒業なしでOK</small><select name="goal">${[0,21,30,50,66,100,200,365,500,1000,3650].map(v=>`<option value="${v}" ${v===(+h?.goal||0)?'selected':''}>${v?`通算${v}回で卒業`:'ずっと続ける（卒業なし）'}</option>`).join('')}</select></label>
 <div><b style="font-size:14px">数値の目標（なくてもOK）</b><p class="small mute" style="margin:4px 0 8px">減量・貯金・読んだページ数など。くわしい画面で毎日の数値を記録できて、目標まであといくつかがわかります。数値は友達には見えません。</p><div class="two"><label>なにを測る？<input type="text" name="gname" maxlength="12" placeholder="例：体重" value="${esc(h?.goalv?.name||'')}"></label><label>単位<input type="text" name="gunit" maxlength="6" placeholder="例：kg" value="${esc(h?.goalv?.unit||'')}"></label><label>スタート<input type="number" name="gstart" step="any" inputmode="decimal" placeholder="例：62" value="${esc(h?.goalv?.start??'')}"></label><label>目標<input type="number" name="gtarget" step="any" inputmode="decimal" placeholder="例：57" value="${esc(h?.goalv?.target??'')}"></label></div></div>
 <label>期限（なくてもOK）<small>資格の試験日など、終わりが決まっているもの。過ぎたら「卒業」できます</small><input type="date" name="until" value="${esc(h?.until||'')}"></label>
-<div><b style="font-size:14px">色</b><div class="colors" style="margin-top:6px">${COLORS.map(x=>`<label style="--c:${x}"><input type="radio" name="color" value="${x}" ${x===c?'checked':''} aria-label="色 ${x}"><span></span></label>`).join('')}</div></div>
-<div><b style="font-size:14px">共有するグループ</b><div class="checks" style="margin-top:6px">${g.length?g.map(x=>`<label><input type="checkbox" name="groups" value="${esc(x)}" ${h?.groups?.includes(x)?'checked':''}>${esc(groups[x].name)}</label>`).join(''):'<p class="small mute" style="margin:0">グループに入ると、ここで共有先を選べます。チェックなしは自分だけ。</p>'}</div></div>
+</div></details>
 <button class="btn acc" type="submit">${h?'変更を保存':'登録する'}</button></form>`}
 
 function detail(id){const h=me.habits[id];if(!h)return;curDetail=id;setTimeout(()=>{if(!local&&db&&curDetail===id)loadPhotos(h,id)},0);const s=streak(h);let cal='';const t=today();for(let i=27;i>=0;i--){const d=addDays(t,-i),day=+d.split('-')[2],on=!!h.days[d],cl=on?'d':h.free?.[d]?'f':inBreak(h,d)?'b':'';cal+=i<7&&d>=startOf(h)?`<button class="${cl}" data-act="day" data-id="${esc(id)}" data-d="${d}" aria-pressed="${on}" aria-label="${fmtDate(d)}">${day}</button>`:`<span class="${cl}">${day}</span>`}
@@ -685,7 +1961,7 @@ else if(a==='hide'){if(!me.hidden.includes(id))me.hidden.push(id);save();render(
 else if(a==='grp'){curGroup=id;delArm=null;render()}
 else if(a==='join'){if(!me.joined.includes(id))me.joined.push(id);curGroup=id;save();render();toast('参加しました')}
 else if(a==='leave'){if(delArm!=='g'+id){delArm='g'+id;render();return}me.joined=me.joined.filter(g=>g!==id);for(const h of Object.values(me.habits))h.groups=(h.groups||[]).filter(g=>g!==id);delArm=null;save();render()}
-else if(a==='newgroup')openSheet('グループを作る','<form data-form="group"><label>グループ名<input type="text" name="name" maxlength="24" required placeholder="例：朝活なかま"></label><p class="small mute" style="margin:0">このページを開ける人なら誰でも参加できます。</p><button class="btn acc" type="submit">作る</button></form>');
+else if(a==='newgroup')openSheet('グループを作る','<form data-form="group"><label>グループ名<input type="text" name="name" maxlength="24" required placeholder="例：朝活なかま"></label><p class="small mute" style="margin:0">作ったあと「友達をさそう」から、招待リンクとグループコードを送れます。</p><button class="btn acc" type="submit">作る</button></form>');
 else if(a==='profile')openSheet('表示名',`<form data-form="nick"><label>みんなに見える名前<input type="text" name="nick" maxlength="16" value="${esc(me.nick||'')}" placeholder="${esc(names[myId]||'例：つきの')}"></label>
 <div><b style="font-size:14px">Discord通知</b><p class="small mute" style="margin:4px 0 8px">グループにDiscord通知が設定されているときに使われます。</p>
 <div class="checks"><label><input type="checkbox" name="dDone" ${me.discord?.done===false?'':'checked'}>スタンプを押したら「やったよ」を流す</label><label><input type="checkbox" name="dRemind" ${me.discord?.remind?'checked':''}>夜9時にまだのとき、自分の名前を「まだのもの」に出してOK</label></div>
@@ -695,6 +1971,12 @@ else if(a==='share')openShare(id);
 else if(a==='logout'){window.rutiaSignOut?.()}
 else if(a==='login'){window.rutiaLogin?.()}
 else if(a==='invite')openInvite();
+else if(a==='ginvite')openGInvite();
+else if(a==='gcopy'){const u=invText(id,groups[curGroup]);try{await navigator.clipboard.writeText(u);toast('コピーしました')}catch(x){toast('コピーできませんでした。リンクを長押ししてね')}}
+else if(a==='gshare'){const t=invText(id,groups[curGroup]);if(navigator.share){try{await navigator.share({title:'Rutia',text:t})}catch(x){}}else{try{await navigator.clipboard.writeText(t);toast('コピーしました。LINEやDiscordに貼ってね')}catch(x){toast('リンクを長押ししてコピーしてね')}}}
+else if(a==='codejoin')openSheet('コードで参加','<form data-form="codejoin"><label>グループコード（6文字）<input type="text" name="code" maxlength="8" autocomplete="off" autocapitalize="characters" required placeholder="例：K7P2QX" style="text-transform:uppercase;letter-spacing:.15em;font-size:20px"></label><button class="btn acc" type="submit">参加する</button></form>');
+else if(a==='reqok'){const r=reqs.find(x=>x.id===id);if(!r)return;const em=String(r.email||'').toLowerCase();try{const ref=db.doc('config/allow');const s=await ref.get();const l=s.exists?(s.data().emails||[]):[];if(em&&!l.includes(em))l.push(em);await ref.set({emails:l});await db.doc('requests/'+id).delete();toast((r.name||em)+'さんを許可しました')}catch(x){toast('許可できませんでした')}}
+else if(a==='reqno'){if(delArm!=='r'+id){delArm='r'+id;toast('もう一度押すと見送ります');return}delArm=null;try{await db.doc('requests/'+id).delete();toast('見送りました')}catch(x){toast('できませんでした')}}
 else if(a==='unallow'){const ref=db.doc('config/allow');try{const s=await ref.get();const l=(s.exists?(s.data().emails||[]):[]).filter(x=>x!==id);await ref.set({emails:l});openInvite()}catch(x){toast('変更できませんでした')}}
 else if(a==='ask')askHelp(id);
 else if(a==='buytheme'){const t=THEMES.find(x=>x.id===id);if(t&&!me.themes.includes(id)&&coins()>=t.p){me.themes.push(id);me.theme=id;save();render();toast(`${t.n}に模様替えしました`,true)}}
@@ -726,7 +2008,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden
 
 document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,fd=new FormData(f),k=f.dataset.form,id=f.dataset.id;
 if(k==='habit'){const title=String(fd.get('title')||'').trim().slice(0,40);if(!title){toast('名前を入れてね');return}
-const data={title,desc:String(fd.get('desc')||'').trim().slice(0,300),init:Math.max(0,Math.min(3650,parseInt(fd.get('init'),10)||0)),initTotal:Math.max(0,Math.min(36500,parseInt(fd.get('initTotal'),10)||0)),color:COLORS.includes(fd.get('color'))?fd.get('color'):COLORS[0],mode:fd.get('mode')==='week'?'week':'day',per:Math.min(6,Math.max(1,parseInt(fd.get('per'),10)||3)),goal:[0,21,30,50,66,100,200,365,500,1000,3650].includes(+fd.get('goal'))?+fd.get('goal'):0,until:/^\d{4}-\d{2}-\d{2}$/.test(String(fd.get('until')||''))?String(fd.get('until')):'',start:/^\d{4}-\d{2}-\d{2}$/.test(String(fd.get('start')||''))?String(fd.get('start')):'',show:KINDS.includes(String(fd.get('show')))?String(fd.get('show')):'',goalv:(()=>{const tg=parseFloat(fd.get('gtarget'));if(!isFinite(tg))return null;const st=parseFloat(fd.get('gstart'));return{name:String(fd.get('gname')||'').trim().slice(0,12),unit:String(fd.get('gunit')||'').trim().slice(0,6),start:isFinite(st)?st:'',target:tg}})(),groups:fd.getAll('groups').map(String).filter(g=>me.joined.includes(g))};
+const data={title,icon:ICONS.includes(String(fd.get('icon')))?String(fd.get('icon')):'',desc:String(fd.get('desc')||'').trim().slice(0,300),init:Math.max(0,Math.min(3650,parseInt(fd.get('init'),10)||0)),initTotal:Math.max(0,Math.min(36500,parseInt(fd.get('initTotal'),10)||0)),color:COLORS.includes(fd.get('color'))?fd.get('color'):COLORS[0],mode:fd.get('mode')==='week'?'week':'day',per:Math.min(6,Math.max(1,parseInt(fd.get('per'),10)||3)),goal:[0,21,30,50,66,100,200,365,500,1000,3650].includes(+fd.get('goal'))?+fd.get('goal'):0,until:/^\d{4}-\d{2}-\d{2}$/.test(String(fd.get('until')||''))?String(fd.get('until')):'',start:/^\d{4}-\d{2}-\d{2}$/.test(String(fd.get('start')||''))?String(fd.get('start')):'',show:KINDS.includes(String(fd.get('show')))?String(fd.get('show')):'',goalv:(()=>{const tg=parseFloat(fd.get('gtarget'));if(!isFinite(tg))return null;const st=parseFloat(fd.get('gstart'));return{name:String(fd.get('gname')||'').trim().slice(0,12),unit:String(fd.get('gunit')||'').trim().slice(0,6),start:isFinite(st)?st:'',target:tg}})(),groups:fd.getAll('groups').map(String).filter(g=>me.joined.includes(g))};
 if(data.until&&data.until<(data.start||today())){toast('期限がはじめる日より前になっています');return}
 if(id&&me.habits[id]){Object.assign(me.habits[id],data);toast('変更しました')}else{const nid='h'+Date.now().toString(36);me.habits[nid]={id:nid,created:today(),days:{},memos:{},best:0,breaks:[],...data,start:data.start||today()};toast('登録しました！今日から押そう')}
 closeSheet();save();render()}
@@ -737,9 +2019,10 @@ if(!re.test(from)||!re.test(to)){toast('日付を入れてね');return}if(from<t
 const tg=fd.get('all')?Object.values(me.habits).filter(x=>!x.grad):[h];tg.forEach(x=>{x.breaks=Array.isArray(x.breaks)?x.breaks:[];x.breaks.push({from,to,note});x.breaks.sort((p,q)=>p.from<q.from?-1:1)});save();render();detail(id);toast(tg.length>1?`${tg.length}個の習慣にお休み期間を入れました`:'お休み期間を入れました')}
 else if(k==='allow'){const em=String(fd.get('email')||'').trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){toast('メールアドレスを確認してね');return}const ref=db.doc('config/allow');try{const s=await ref.get();const l=s.exists?(s.data().emails||[]):[];if(!l.includes(em))l.push(em);await ref.set({emails:l});toast('招待しました');openInvite()}catch(x){toast('招待できませんでした')}}
 else if(k==='memo'){const h=me.habits[id];if(!h)return;const v=String(fd.get('memo')||'').trim().slice(0,400);h.memos=h.memos||{};if(v)h.memos[today()]=v;else delete h.memos[today()];closeSheet();save();render();toast('メモしました')}
-else if(k==='hook'){const u=String(fd.get('url')||'').trim(),g=groups[curGroup];if(!g)return;if(u&&!okHook(u)){toast('DiscordのウェブフックURLを貼ってね');return}try{await db.doc('groups/'+curGroup).set({name:g.name,by:g.by,at:g.at||Date.now(),webhook:u});toast(u?'保存しました':'通知をオフにしました');closeSheet()}catch(x){toast('保存できませんでした')}}
+else if(k==='hook'){const u=String(fd.get('url')||'').trim(),g=groups[curGroup];if(!g)return;if(u&&!okHook(u)){toast('DiscordのウェブフックURLを貼ってね');return}try{await db.doc('groups/'+curGroup).set({name:g.name,by:g.by,at:g.at||Date.now(),webhook:u,...(g.code?{code:g.code}:{})});toast(u?'保存しました':'通知をオフにしました');closeSheet()}catch(x){toast('保存できませんでした')}}
 else if(k==='nick'){me.nick=String(fd.get('nick')||'').trim().slice(0,16);const did=String(fd.get('dId')||'').replace(/\D/g,'');me.discord={done:!!fd.get('dDone'),remind:!!fd.get('dRemind'),id:/^\d{17,20}$/.test(did)?did:''};if(did&&!me.discord.id)toast('DiscordのIDは17〜20けたの数字です');closeSheet();save();render()}
-else if(k==='group'){const name=String(fd.get('name')||'').trim().slice(0,24);if(!name)return;try{const ref=await db.collection('groups').add({name,by:myId,at:Date.now()});me.joined.push(ref.id);curGroup=ref.id;closeSheet();save();render();toast('グループを作りました')}catch(x){toast('作れませんでした。編集できる権限が必要です')}}
+else if(k==='codejoin'){joinByCode(fd.get('code'))}
+else if(k==='group'){const name=String(fd.get('name')||'').trim().slice(0,24);if(!name)return;let code=mkCode();const used=new Set(Object.values(groups).map(x=>x.code));while(used.has(code))code=mkCode();try{const ref=await db.collection('groups').add({name,by:myId,at:Date.now(),code});me.joined.push(ref.id);curGroup=ref.id;closeSheet();save();render();toast('グループを作りました')}catch(x){toast('作れませんでした。編集できる権限が必要です')}}
 else if(k==='comment'){const text=String(fd.get('text')||'').trim().slice(0,200);if(!text)return;try{await db.collection('cheers').add({k:'c',to:f.dataset.to,hid:id,from:myId,text,at:Date.now()});f.reset()}catch(x){toast('送れませんでした')}}
 });
 
@@ -812,13 +2095,14 @@ try{const s=await privRef.get();if(s.exists)me={...me,...JSON.parse(JSON.stringi
 fixMe();if(!me.nick&&typeof user.defaultName==='string')me.nick=user.defaultName.slice(0,16);try{isOwn=!!(await user.isOwner?.())}catch(x){}done=true;clearTimeout(t);note('');render();if(Object.keys(me.habits).length||me.joined.length)save();
 let lastDay=today();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today()!==lastDay){lastDay=today();render()}});
 db.collection('members').onSnapshot(s=>{const o={};s.docs.forEach(d=>{if(d.exists)o[d.id]=d.data()});members=o;loadNames();render()},onErr);
-db.collection('groups').onSnapshot(s=>{const o={};s.docs.forEach(d=>{const v=d.data();if(v&&typeof v.name==='string')o[d.id]={...v,id:d.id}});groups=o;render()},onErr);
+db.collection('groups').onSnapshot(s=>{const o={};s.docs.forEach(d=>{const v=d.data();if(v&&typeof v.name==='string')o[d.id]={...v,id:d.id}});groups=o;gLoaded=true;render();pendingJoin()},onErr);
+if(isOwn)db.collection('requests').onSnapshot(s=>{const n=s.docs.filter(d=>d.exists).map(d=>({...d.data(),id:d.id}));if(n.length>reqs.length&&gLoaded)toast('Rutiaを使いたい人からおねがいが届きました');reqs=n;render()},()=>{});
 db.collection('cheers').orderBy('at','desc').limit(500).onSnapshot(s=>{cheers=s.docs.map(d=>({...d.data(),id:d.id})).filter(c=>typeof c.to==='string'&&typeof c.from==='string');loadNames();redeem();render()},onErr);
 loadNames()}
 window.rutiaInit=init;
 }
 </script>
-<div class="gate" id="gate"><div class="gbox"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#7c5cff"/><path d="M19 7a9 9 0 1 0 6.5 13.5A7.5 7.5 0 0 1 19 7z" fill="#ffc83d"/></svg><h1>Rutia</h1><p class="gsub">毎日のつづきを、友達と。</p><button class="b3" id="gLogin" disabled>Googleでログイン</button><button class="b3 ghost" id="gLocal">ログインせずに試す</button><button class="b3 ghost" id="gOut" hidden>ログアウト</button><p class="gmsg" id="gMsg">読み込み中…</p></div></div>
+<div class="gate" id="gate"><div class="gbox"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#7c5cff"/><path d="M19 7a9 9 0 1 0 6.5 13.5A7.5 7.5 0 0 1 19 7z" fill="#ffc83d"/></svg><h1>Rutia</h1><p class="gsub">毎日のつづきを、友達と。</p><button class="b3" id="gLogin" disabled>Googleでログイン</button><button class="b3" id="gReq" hidden>使わせてほしいとおねがいする</button><button class="b3 ghost" id="gLocal">ログインせずに試す</button><button class="b3 ghost" id="gOut" hidden>ログアウト</button><p class="gmsg" id="gMsg">読み込み中…</p></div></div>
 <script type="module">
 /* ▼ Firebaseの画面でコピーした firebaseConfig の中身に置きかえてください ▼ */
 const firebaseConfig = {
@@ -833,6 +2117,7 @@ const firebaseConfig = {
 /* ▼ 管理者（友達を招待できる人）のGoogleアカウント ▼ */
 const OWNER_EMAIL = "tsukinopoke@gmail.com";
 /* ▲ ここまで ▲ */
+try{const q=new URLSearchParams(location.search),g=(q.get('g')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(g.length===6){localStorage.setItem('rutia_join',g);q.delete('g');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}}catch(e){}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 const V='10.12.2',B='https://www.gstatic.com/firebasejs/'+V+'/';
 const $=id=>document.getElementById(id),gate=$('gate'),msg=$('gMsg'),bIn=$('gLogin'),bLocal=$('gLocal'),bOut=$('gOut');
@@ -863,7 +2148,14 @@ else{(async()=>{
  A.onAuthStateChanged(auth,async u=>{
   if(!u){bIn.disabled=false;bOut.hidden=true;msg.textContent='';if(wantLocal)startLocal();return}
   msg.textContent='確認中…';bIn.hidden=true;
-  try{await F.getDoc(F.doc(fs,'members',u.uid))}catch(e){if(e.code==='permission-denied'){msg.textContent=(u.email||'このアカウント')+' はまだ招待されていません。招待してくれる人にこのメールアドレスを伝えてね。';bOut.hidden=false;bLocal.hidden=true;return}msg.textContent='つながりませんでした。少し待ってから開き直してね。';return}
+  try{await F.getDoc(F.doc(fs,'members',u.uid))}catch(e){if(e.code==='permission-denied'){bOut.hidden=false;bLocal.hidden=true;const bReq=$('gReq'),rref=F.doc(fs,'requests',u.uid);
+   const waiting=()=>{bReq.hidden=true;msg.textContent='おねがいを送りました。管理者が許可すると、この画面が自動で開きます（閉じても大丈夫）。';let seen=false;F.onSnapshot(rref,s=>{if(s.exists()){seen=true}else if(seen){location.reload()}},()=>{})};
+   let has=false;try{has=(await F.getDoc(rref)).exists()}catch(x){}
+   if(has){waiting();return}
+   msg.textContent=(u.email||'このアカウント')+' はまだRutiaに登録されていません。下のボタンで、管理者に「使わせてほしい」とおねがいできます。';bReq.hidden=false;
+   bReq.onclick=async()=>{bReq.disabled=true;let code='';try{code=localStorage.getItem('rutia_join')||''}catch(x){}
+    try{await F.setDoc(rref,{email:u.email||'',name:(u.displayName||'').slice(0,40),at:Date.now(),code:code.slice(0,6)});waiting()}catch(x){bReq.disabled=false;msg.textContent='送れませんでした。少し待ってからもう一度押してね。'}};return}
+  msg.textContent='つながりませんでした。少し待ってから開き直してね。';return}
   const email=(u.email||'').toLowerCase();
   const USER={id:async()=>u.uid,profiles:async ids=>Object.fromEntries(ids.map(i=>[i,{name:''}])),isOwner:async()=>email===OWNER_EMAIL.toLowerCase(),defaultName:(u.displayName||'').split(' ')[0]};
   try{localStorage.removeItem('rutia_local')}catch(e){}
