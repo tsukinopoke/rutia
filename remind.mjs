@@ -8,13 +8,11 @@ const okHook = u => /^https:\/\/(discord|discordapp)\.com\/api\/webhooks\/\d+\/[
 const clean = t => String(t || '').replace(/[*_`~|@<>\\]/g, '').slice(0, 40);
 
 const groups = (await db.collection('groups').get()).docs.map(d => ({ id: d.id, ...d.data() })).filter(g => okHook(g.webhook));
-const members = (await db.collection('members').get()).docs.map(d => ({ id: d.id, ...d.data() }));
-
 for (const g of groups) {
+  const members = (await db.collection(`groups/${g.id}/m`).get()).docs.map(d => ({ id: d.id, ...d.data() }));
   const lines = [], mentions = [];
   let total = 0, done = 0;
   for (const m of members) {
-    if (!(m.joined || []).includes(g.id)) continue;
     const hs = Object.values(m.habits || {}).filter(h =>
       (h.groups || []).includes(g.id) && !h.grad && h.unit !== '週' &&
       !(h.start && h.start > today) && !(h.brk && h.brk >= today) && !(h.until && h.until < today));

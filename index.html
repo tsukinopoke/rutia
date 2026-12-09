@@ -30,7 +30,7 @@ h1{font-size:30px;line-height:1.1;margin:0;font-weight:800;text-wrap:balance}
 h2{font-size:19px;margin:28px 0 12px;font-weight:800}
 h3{font-size:18px;margin:0;line-height:1.3;font-weight:800}
 .sub,.mute{color:var(--sub)}.small{font-size:13px}
-.note{max-width:640px;margin:8px auto 0;padding:0 16px;font-size:13px;color:var(--sub)}.note:empty{display:none}
+.note{max-width:max-content;margin:8px auto 0;padding:4px 12px;font-size:11.5px;font-weight:700;color:var(--sub);background:var(--panel);border-radius:99px;text-align:center}.note:empty{display:none}
 .top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:2px solid var(--line)}
 .tin{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:4px;padding:6px 12px}
 .brand{display:flex;align-items:center;gap:6px;font-weight:800;margin-right:auto;white-space:nowrap;font-size:17px}.brand svg{width:26px;height:26px;flex:none}
@@ -190,9 +190,20 @@ h3.coll{display:flex;align-items:center;gap:8px;margin:18px 0 10px;font-size:16p
 .thumb{width:100%;height:78px;border-radius:12px;background:#3a2f6b;display:block}
 .gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 20% 20%,#fff 0 1.2px,transparent 2px),radial-gradient(circle at 70% 30%,#fff9 0 1px,transparent 1.6px),radial-gradient(circle at 40% 70%,#fff9 0 1px,transparent 1.6px),linear-gradient(160deg,#7c5cff,#3a2794)}
 .gate[hidden]{display:none}
-.gbox{width:min(360px,100%);display:grid;gap:12px;justify-items:center;text-align:center;color:#fff}
+.gbox{width:min(380px,100%);display:grid;gap:12px;justify-items:center;text-align:center;color:#fff}
+.glogo{display:flex;align-items:center;gap:6px;margin:0;font-size:22px;font-weight:900;letter-spacing:.04em}.glogo svg{width:28px!important;height:28px!important}
+.obs{width:100%;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:0}.obs::-webkit-scrollbar{display:none}
+.ob{flex:0 0 100%;scroll-snap-align:center;display:grid;justify-items:center;gap:6px;padding:6px 8px}.ob h2{margin:10px 0 0;font-size:22px;color:#fff}.ob p{margin:0;color:#e2d9ff;font-weight:700;font-size:14.5px;line-height:1.7}
+.obv{width:200px;height:170px;border-radius:28px;background:rgb(255 255 255 / .09);border:1px solid rgb(255 255 255 / .14);position:relative;display:grid;place-items:center}
+.ob1{grid-template-columns:repeat(2,64px);gap:10px;align-content:center;justify-content:center}.ob1 span{width:64px;height:58px;border-radius:16px;background:rgb(255 255 255 / .12);display:grid;place-items:center;font-size:28px}.ob1 .on{background:#fff;box-shadow:0 0 0 3px #ffc83d;animation:obp 2s ease-in-out infinite}
+@keyframes obp{50%{transform:scale(1.08)}}
+.ob2{display:flex;gap:8px;align-items:center;justify-content:center}.ob2 i{width:26px;height:26px;border-radius:50%;background:#ffc83d;box-shadow:0 0 12px #ffc83d99}.ob2 i.t{width:40px;height:40px;background:transparent;border:3px solid #fff;box-shadow:none;animation:obt 2.4s ease-in-out infinite}
+@keyframes obt{0%,40%{background:transparent;box-shadow:none}55%,100%{background:#ffc83d;box-shadow:0 0 18px #ffc83d;border-color:#ffc83d}}
+.ob3 .win{width:84px;height:70px;border-radius:12px;background:#1a1440;border:4px solid #fff3;display:grid;place-items:center;position:absolute;top:22px}.ob3 .win svg{width:34px!important;height:34px!important}.ob3 span{position:absolute;bottom:16px;font-size:32px}.ob3 .f1{left:24px}.ob3 .f2{right:22px}.ob3 .f3{left:50%;transform:translateX(-50%);bottom:12px;font-size:26px}
+.obdots{display:flex;gap:6px;margin:2px 0 6px}.obdots i{width:7px;height:7px;border-radius:4px;background:#fff5;transition:width .2s}.obdots i.on{width:20px;background:#fff}
+.gbox .b3{width:100%}
 .gbox svg{width:84px;height:84px}.gbox h1{color:#fff;font-size:44px}.gsub{margin:0 0 10px;font-weight:800;color:#e2d9ff}
-.gbox .b3{width:100%}.gbox #gLogin{background:#fff;color:#5a3fd8;box-shadow:0 4px 0 #c9bcff}.gbox #gLogin:disabled{opacity:.7}.gbox .b3.ghost{background:transparent;color:#fff;border:2px solid rgb(255 255 255 / .5);box-shadow:none}.gbox .b3[hidden]{display:none}.gbox #gReq{background:#ffc83d;color:#3b2a00;box-shadow:0 4px 0 #c99a1a}.gmsg{min-height:1.5em;font-size:14px;font-weight:700;color:#fff;margin:4px 0 0}
+/**/.gbox #gLogin{background:#fff;color:#5a3fd8;box-shadow:0 4px 0 #c9bcff}.gbox #gLogin:disabled{opacity:.7}.gbox .b3.ghost{background:transparent;color:#fff;border:2px solid rgb(255 255 255 / .5);box-shadow:none}.gbox .b3[hidden]{display:none}.gbox #gReq{background:#ffc83d;color:#3b2a00;box-shadow:0 4px 0 #c99a1a}.gmsg{min-height:1.5em;font-size:14px;font-weight:700;color:#fff;margin:4px 0 0}
 .hero.mini{padding:16px 18px 16px;margin:4px 0 8px}.hero.mini h1{font-size:24px;margin:2px 72px 12px 0}.hero.mini .hmoon{width:48px;height:48px;right:20px;top:12px;box-shadow:-12px 8px 0 0 var(--moon)}
 .sec-t{font-size:14px;color:var(--sub);font-weight:800;margin:18px 4px 8px}
 .hlist{display:grid;gap:10px}
@@ -210,11 +221,56 @@ h3.coll{display:flex;align-items:center;gap:8px;margin:18px 0 10px;font-size:16p
 .hmore{width:48px;flex:none;border-left:2px solid var(--line);color:var(--sub);font-size:26px;font-weight:800;line-height:1}
 .hpinch{margin:-6px 8px 2px;background:light-dark(#ffe3ea,#3a1726);color:light-dark(#b0193f,#ff9ab4);border-radius:0 0 14px 14px;padding:8px 10px 8px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:800;flex-wrap:wrap}
 .hpinch button{background:var(--moon);color:#3a2a00;border-radius:10px;padding:0 12px;min-height:36px;font-weight:800;box-shadow:0 3px 0 var(--moond);white-space:nowrap;font-size:13px}
+:root{--mdim:light-dark(#e9e4f5,#2a2440)}
+:root[data-theme=dark],:root:not([data-theme]){}
+.me-btn{display:flex;align-items:center;gap:8px;margin-right:auto;padding:4px 10px 4px 4px;border-radius:99px;background:var(--panel);font-weight:800;font-size:14px;max-width:55%}.me-btn b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mav{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--c);color:#fff;font-weight:900;font-size:16px;flex:none;line-height:1}.mav.big{width:72px;height:72px;font-size:36px}
+.pf-top{display:flex;gap:14px;align-items:flex-end}.av-pick span{font-size:22px}.ave{font-size:1.15em;line-height:1}
+.nh{position:relative;text-align:center;padding:10px 8px 18px;margin:0 0 8px}
+.nh-moon{width:150px;height:150px;margin:0 auto;filter:drop-shadow(0 0 0 transparent);transition:filter .6s}.nh.full .nh-moon{filter:drop-shadow(0 0 28px #ffd45e88);animation:glow 2.4s ease-in-out infinite alternate}
+@keyframes glow{to{filter:drop-shadow(0 0 40px #ffd45eaa)}}
+.moonsvg{width:100%;height:100%}.moonsvg rect{transition:width .7s cubic-bezier(.3,1.3,.5,1)}
+.nh-n{display:flex;align-items:baseline;justify-content:center;gap:6px;margin-top:4px}.nh-n b{font-size:56px;line-height:1;font-weight:900;letter-spacing:-.02em}.nh-n span{font-size:17px;font-weight:800;color:var(--sub)}.nh-hi{font-size:26px!important;color:var(--ink)!important}
+.nh-m{margin:6px 0 14px;font-weight:800;color:var(--sub);font-size:15px}
+.chain{display:flex;align-items:flex-start;justify-content:center;gap:0;padding:0 4px}
+.cd{display:grid;justify-items:center;gap:4px;width:34px}.cd b{width:18px;height:18px;border-radius:50%;background:var(--mdim);transition:background .3s,box-shadow .3s}.cd.on b{background:#ffc83d;box-shadow:0 0 10px #ffc83d99}.cd.td b{outline:2.5px solid var(--acc);outline-offset:3px}.cd small{font-size:11px;font-weight:800;color:var(--sub)}.cd.td small{color:var(--ink)}
+.chain .ln{flex:1;max-width:22px;height:3px;margin-top:8px;border-radius:2px;background:var(--mdim)}.chain .ln.on{background:#ffc83d}
+.hcl{display:grid;gap:10px}
+.hc{display:flex;align-items:center;gap:6px;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:6px 8px 6px 6px;transition:background .25s,border-color .25s}
+.hc.on{border-color:color-mix(in srgb,var(--c) 55%,var(--line));background:color-mix(in srgb,var(--c) 10%,var(--card))}.hc.rest{opacity:.55}
+.hc-l{flex:1;display:flex;align-items:center;gap:12px;text-align:left;padding:6px;min-height:60px;border-radius:16px}
+.hc-i{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:color-mix(in srgb,var(--c) 16%,var(--panel))}.hc-i i{font-style:normal;font-weight:900;color:var(--c);font-size:20px}
+.hc-t{display:grid;min-width:0}.hc-t b{font-size:16px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hc-t small{font-size:12.5px;color:var(--sub);font-weight:700}.hc.on .hc-t small{color:color-mix(in srgb,var(--c) 70%,var(--ink))}
+.hc-ck{flex:none;width:54px;height:54px;border-radius:50%;border:3px solid color-mix(in srgb,var(--c) 70%,var(--line));display:grid;place-items:center;background:transparent;transition:transform .12s,background .2s}.hc-ck svg{width:28px;height:28px;opacity:.0;transition:opacity .2s}.hc-ck:not(:disabled):hover svg{opacity:.25}
+.hc.on .hc-ck{background:var(--c);border-color:var(--c)}.hc.on .hc-ck svg{opacity:1}.hc-ck:active{transform:scale(.86)}.hc-ck:disabled{opacity:.4}
+.hcl.hint .hc:first-child .hc-ck{animation:hint 1.6s ease-in-out infinite;position:relative}.hcl.hint .hc:first-child .hc-ck:after{content:"ここを押す";position:absolute;top:-26px;right:-4px;white-space:nowrap;font-size:11px;font-weight:900;background:#ffc83d;color:#3b2a00;padding:2px 8px;border-radius:99px}
+@keyframes hint{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--c) 30%,transparent)}}
+.hc.pop .hc-ck{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.addc{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;min-height:56px;border-radius:20px;border:2px dashed var(--line);color:var(--sub);font-weight:800}.addc span{font-size:20px}
+.addc.big{background:var(--acc);color:#fff;border:0;min-height:62px;font-size:17px;box-shadow:0 4px 0 var(--accd)}
+.first{text-align:center;color:var(--sub);font-weight:700;margin:4px 0 6px}
+.dtabs{display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--panel);margin:0 0 16px;position:sticky;top:-16px;z-index:2}.dtabs button{flex:1;min-height:42px;border-radius:12px;font-weight:800;font-size:14px;color:var(--sub)}.dtabs button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 6px #0002}
+.dbody{display:grid;gap:16px}.dsec{display:grid;gap:4px}
+.dhero{text-align:center;display:grid;justify-items:center;gap:4px}.hc-i.big{width:64px;height:64px;font-size:34px;border-radius:20px}.dnum{display:flex;align-items:baseline;gap:6px}.dnum b{font-size:52px;line-height:1;font-weight:900}.dnum span{font-weight:800;color:var(--sub)}.dsub{margin:0;color:var(--sub);font-weight:700;font-size:13px}
+.dstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.dstats div{background:var(--panel);border-radius:16px;padding:10px 6px;text-align:center;display:grid}.dstats b{font-size:22px;font-weight:900;line-height:1.2}.dstats small{font-size:11px;color:var(--sub);font-weight:800}
+.hform{display:grid;gap:18px}.icons[hidden]{display:none}.hf-l{display:block;font-size:14px;font-weight:900;margin:0 2px 8px}.hf-s{font-size:12px;color:var(--sub);font-weight:700}
+.hf-top{display:flex;gap:12px;align-items:flex-end}.hf-t{flex:1;margin:0}.hf-t input{font-size:18px;min-height:54px;font-weight:800}
+.hf-ic{flex:none;width:64px;height:76px;border-radius:18px;border:2px dashed var(--line);background:var(--card);display:grid;place-items:center;align-content:center;gap:2px}.hf-ic span{font-size:28px;line-height:1;color:var(--sub)}.hf-ic small{font-size:11px;font-weight:800;color:var(--sub)}.hf-ic[aria-expanded=true]{border-style:solid;border-color:var(--acc)}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:-6px}.sg{min-height:36px;padding:0 12px;border-radius:99px;background:var(--card);border:2px solid var(--line);font-size:13px;font-weight:800}.sg:active{transform:scale(.96)}
+.pace{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pace label,.who label{position:relative;display:block}.pace input,.who input{position:absolute;opacity:0}
+.pace span,.who span{display:grid;gap:2px;padding:12px 14px;border-radius:18px;background:var(--card);border:2px solid var(--line);box-shadow:0 3px 0 var(--line);min-height:70px;align-content:center}
+.pace b,.who b{font-size:16px;font-weight:900}.pace small,.who small{font-size:12px;color:var(--sub);font-weight:700}
+.pace select{width:auto;min-height:0;padding:0 4px;margin:0 3px;font-size:15px;font-weight:900;border-radius:8px}
+.pace input:checked+span,.who input:checked+span{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,var(--card));box-shadow:0 3px 0 var(--acc)}
+.pace input:focus-visible+span,.who input:focus-visible+span{outline:3px solid var(--acc)}
+.who{display:grid;gap:8px}.who span{padding-right:52px}.who .ck{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;border:2.5px solid var(--line);display:grid;place-items:center;background:var(--card)}.who .ck svg{width:18px;height:18px;opacity:0}.who input:checked+span .ck{background:var(--acc);border-color:var(--acc)}.who input:checked+span .ck svg{opacity:1}
+.hf-more summary{display:flex;flex-direction:column;gap:2px}.hf-more summary small{font-weight:700;font-size:11px}
+.hf-go{position:sticky;bottom:-30px;margin:0 -18px -30px;padding:14px 18px 24px;background:linear-gradient(rgb(255 255 255 / 0),var(--bg) 35%)}.hf-sub{width:100%;min-height:56px;font-size:17px}
 .hic{font-style:normal;display:inline-block;margin-right:6px;font-size:1.05em;line-height:1}
-.icons{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.icons label{position:relative}.icons input{position:absolute;opacity:0;inset:0}.icons span{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-size:22px}.icons input:checked+span{border-color:var(--acc,#7c5cff);background:#efeaff;box-shadow:0 0 0 2px #7c5cff55}.icons input:focus-visible+span{outline:3px solid #7c5cff}.icons .none{font-size:12px;font-weight:800;color:var(--sub)}
+.icons{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.icons label{position:relative}.icons input{position:absolute;opacity:0;inset:0}.icons span{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-size:22px}.icons input:checked+span{border-color:var(--acc,#7c5cff);background:color-mix(in srgb,var(--acc) 22%,var(--card));box-shadow:0 0 0 2px #7c5cff55}.icons input:focus-visible+span{outline:3px solid #7c5cff}.icons .none{font-size:12px;font-weight:800;color:var(--sub)}
 .qr{display:block;width:220px;height:220px;margin:4px auto 10px;border-radius:12px}
 .codebox{font-size:34px;font-weight:900;letter-spacing:.18em;text-align:center;padding:14px;border:2px dashed var(--line);border-radius:18px;margin:8px 0 12px;user-select:all}
-.linkbox{font-size:13px;word-break:break-all;background:#f4f1fb;border-radius:12px;padding:10px 12px;margin:0 0 10px;user-select:all}
+.linkbox{font-size:13px;word-break:break-all;background:var(--panel);border-radius:12px;padding:10px 12px;margin:0 0 10px;user-select:all}
 .reqcard{background:#fff7e0;border:2px solid #f5d27a;border-radius:18px;padding:12px 14px;margin:0 0 14px}.reqcard h2{margin:0 0 8px;font-size:16px}
 .req{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0}.req span{flex:1 1 160px;font-size:14px;word-break:break-all}
 details.opt{margin-top:18px}details.opt summary{cursor:pointer;color:var(--sub);font-size:13px;font-weight:800;padding:8px 4px;min-height:36px}details.opt .mainsel{margin:6px 0 0}
@@ -268,7 +324,7 @@ button.gl{border:2px solid var(--line);background:var(--card)}.gl svg{width:16px
 </style>
 </head>
 <body>
-<header class="top"><div class="tin"><span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#7c5cff"/><path d="M19 7a9 9 0 1 0 6.5 13.5A7.5 7.5 0 0 1 19 7z" fill="#ffc83d"/></svg><span class="t">Rutia</span></span><span class="stat" id="sFlame" title="いちばん長い連続"></span><span class="stat" id="sCoin" title="コイン"></span><span class="stat" id="sTick" title="今月のおねがい残り"></span></div></header>
+<header class="top"><div class="tin"><button class="me-btn" data-act="profile" id="meBtn" aria-label="プロフィール"></button><span class="stat" id="sFlame" title="いちばん長い連続"></span><span class="stat" id="sCoin" title="コイン"></span><span class="stat" id="sTick" title="今月のおねがい残り"></span></div></header>
 <p class="note" id="note"></p>
 <main id="main"></main>
 <nav><div id="tabs">
@@ -292,6 +348,9 @@ const fmtDate=s=>{const [y,m,d]=s.split('-').map(Number);return `${m}月${d}日�
 const safe=s=>String(s).replace(/[^A-Za-z0-9_\-~:@+]/g,'_');
 const COLORS=['#ff5d8f','#7b6cf6','#22b3a6','#f5a524','#4aa3ff','#c46bd8'];
 const ICONS=['💪','✏️','📚','🏃','🚶','🧘','💧','😴','🥗','🦷','🧹','💰','⚖️','🔤','🎸','🎹','🎨','💻','☀️','🌙','❤️','🌱'];
+const SUGG=[['英単語を10個','🔤'],['筋トレ','💪'],['ストレッチ','🧘'],['読書','📚'],['日記を書く','✏️'],['水を飲む','💧'],['早起き','☀️'],['散歩','🚶']];
+const KW=[[/英|単語|english|toeic|英会話/i,'🔤'],[/筋|トレ|腹筋|スクワット|腕立て/,'💪'],[/走|ラン|ジョギ/,'🏃'],[/歩|散歩|ウォーキング/,'🚶'],[/ヨガ|ストレッチ|瞑想/,'🧘'],[/水/,'💧'],[/早起き|朝/,'☀️'],[/寝|睡眠/,'😴'],[/読|本/,'📚'],[/勉強|資格|簿記|試験|宿題|書く|日記/,'✏️'],[/歯/,'🦷'],[/掃除|片付|洗濯/,'🧹'],[/貯金|節約|お金|家計/,'💰'],[/体重|ダイエット|減量/,'⚖️'],[/ギター/,'🎸'],[/ピアノ|鍵盤/,'🎹'],[/絵|イラスト|デッサン/,'🎨'],[/プログラ|コード|開発/,'💻'],[/野菜|食事|自炊|料理/,'🥗'],[/夜|月/,'🌙']];
+const guessIcon=t=>{for(const [r,i] of KW)if(r.test(t))return i;return''};
 const ico=h=>ICONS.includes(h?.icon)?`<i class="hic" aria-hidden="true">${h.icon}</i>`:'';
 const GCH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';const mkCode=()=>Array.from({length:6},()=>GCH[Math.floor(Math.random()*GCH.length)]).join('');
 const invUrl=c=>location.origin+location.pathname+'?g='+c;
@@ -1624,18 +1683,34 @@ function applyTickets(){if(!(me.tickets>0))return;const saved=[];for(const h of 
 if(isW(h)){const L=addDays(wkStart(today()),-7);if(L>wkStart(h.created)&&wkCount(h,L)<per(h)&&!h.freeW[L]){h.freeW[L]=1;if(streak(h)>before){me.tickets--;saved.push(h.title)}else delete h.freeW[L]}}
 else{const gap=[];let d=addDays(today(),-1);while(!bridged(h,d)&&d>h.created&&gap.length<=me.tickets){gap.push(d);d=addDays(d,-1)}if(gap.length&&gap.length<=me.tickets){gap.forEach(x=>h.free[x]=1);if(streak(h)>before){me.tickets-=gap.length;saved.push(h.title)}else gap.forEach(x=>delete h.free[x])}}}
 if(saved.length){save();setTimeout(()=>toast(`お休みチケットで「${saved.join('・')}」の連続を守りました`,true),600)}}
-function earned(){let n=me.extra||0;for(const h of Object.values(me.habits))n+=realStamps(h)*10;for(const k in me.claimed)n+=+me.claimed[k]||0;return n}
+const DCAP=10;function coinSync(h){const lim=addDays(today(),-30);me.cday=me.cday&&typeof me.cday==='object'?me.cday:{};if(typeof h.cn!=='number'){h.cn=realStamps(h);h.cd={};for(const d of Object.keys(h.days))if(d>=lim&&isV(h,d))h.cd[d]=1;return}h.cd=h.cd&&typeof h.cd==='object'?h.cd:{};for(const d of Object.keys(h.days))if(d>=lim&&isV(h,d)&&!(d in h.cd)){if((me.cday[d]||0)<DCAP){me.cday[d]=(me.cday[d]||0)+1;h.cd[d]=1;h.cn++}else h.cd[d]=0}for(const d of Object.keys(me.cday))if(d<lim)delete me.cday[d];for(const d of Object.keys(h.cd))if(d<lim)delete h.cd[d]}
+function earned(){let n=me.extra||0;for(const h of Object.values(me.habits)){coinSync(h);n+=h.cn*10}for(const k in me.claimed)n+=+me.claimed[k]||0;return n}
 const spent=()=>me.owned.reduce((a,id)=>a+(ITEMS.find(i=>i.id===id)?.p||0),0)+(me.ticketSpent||0)+(me.themes||[]).reduce((a,id)=>a+(THEMES.find(t=>t.id===id)?.p||0),0);
 const coins=()=>earned()-spent();
-function pub(){const habits={};let tro=0;for(const h of Object.values(me.habits)){if(h.grad)tro++;if(!h.groups?.length)continue;const recent=[],fr=[];let last='';for(let i=0;i<14;i++){const d=addDays(today(),-i);if(h.days[d])recent.push(d);else if(h.free?.[d])fr.push(d);if(!last&&bridged(h,d))last=d}const s=streak(h);habits[h.id]={title:h.title,icon:ICONS.includes(h.icon)?h.icon:'',desc:h.desc||'',color:h.color,groups:h.groups,streak:s,unit:unit(h),best:Math.max(h.best||0,s),total:total(h),recent,free:fr,last,asOf:today(),vstreak:vStreak(h),vtotal:vTotal(h),vlast:(()=>{for(let i=0;i<14;i++){const d=addDays(today(),-i);if(isV(h,d)||h.free?.[d]||inBreak(h,d))return d}return''})(),grad:h.grad||'',until:h.until||'',start:startOf(h),brk:brkNow(h)?.to||''}}return{nick:me.nick||'',joined:me.joined,owned:me.owned,hidden:me.hidden,discord:me.discord&&typeof me.discord==='object'?{id:me.discord.id||'',done:me.discord.done!==false,remind:!!me.discord.remind}:{done:true,remind:false,id:''},colors:me.colors||{},theme:me.theme||'moon',equip:me.equip||{},wallp:me.wallp||'plain',floorp:me.floorp||'plain',tro,habits,at:Date.now()}}
+function pub(){const habits={};let tro=0;for(const h of Object.values(me.habits)){if(h.grad)tro++;if(!h.groups?.length)continue;const recent=[],fr=[];let last='';for(let i=0;i<14;i++){const d=addDays(today(),-i);if(h.days[d])recent.push(d);else if(h.free?.[d])fr.push(d);if(!last&&bridged(h,d))last=d}const s=streak(h);habits[h.id]={title:h.title,icon:ICONS.includes(h.icon)?h.icon:'',desc:h.desc||'',color:h.color,groups:h.groups,streak:s,unit:unit(h),best:Math.max(h.best||0,s),total:total(h),recent,free:fr,last,asOf:today(),vstreak:vStreak(h),vtotal:vTotal(h),vlast:(()=>{for(let i=0;i<14;i++){const d=addDays(today(),-i);if(isV(h,d)||h.free?.[d]||inBreak(h,d))return d}return''})(),grad:h.grad||'',until:h.until||'',start:startOf(h),brk:brkNow(h)?.to||''}}return{nick:me.nick||'',av:AVS.includes(me.av)?me.av:'',avc:COLORS.includes(me.avc)?me.avc:'',bio:String(me.bio||'').slice(0,40),joined:me.joined,owned:me.owned,hidden:me.hidden,discord:me.discord&&typeof me.discord==='object'?{id:me.discord.id||'',done:me.discord.done!==false,remind:!!me.discord.remind}:{done:true,remind:false,id:''},colors:me.colors||{},theme:me.theme||'moon',equip:me.equip||{},wallp:me.wallp||'plain',floorp:me.floorp||'plain',tro,habits,at:Date.now()}}
 const nameOf=id=>(id===myId&&me.nick)||members[id]?.nick||names[id]||(id===myId?'わたし':'メンバー');
+const AVS=['🌙','⭐','🐱','🐶','🐰','🐻','🐼','🦊','🐧','🐥','🐸','🐳','🌸','🍓','🍀','☕','🎮','🎧','📷','🍙','🧁','🌻','🦄','👾'];
+const avOf=id=>{const m=id===myId?{av:me.av,avc:me.avc}:(members[id]||{});return{e:AVS.includes(m.av)?m.av:'',c:COLORS.includes(m.avc)?m.avc:avColor(id)}};
+const avIn=id=>{const a=avOf(id);return a.e?`<span class="ave">${a.e}</span>`:`<span>${esc(nameOf(id).slice(0,1))}</span>`};
 const avColor=id=>{let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;return COLORS[h%COLORS.length]};
 const ago=t=>{const s=(Date.now()-t)/1000;if(s<60)return'たった今';if(s<3600)return Math.floor(s/60)+'分前';if(s<86400)return Math.floor(s/3600)+'時間前';return Math.floor(s/86400)+'日前'};
 
 /* save: one write at a time, coalesced */
 let saving=false,dirty=false,timer=null;
+function pubFor(gid){const P=pub(),habits={};for(const [k,h] of Object.entries(P.habits))if((h.groups||[]).includes(gid))habits[k]={...h,groups:[gid]};return{...P,habits,joined:[gid],code:(me.codes||{})[gid]||''}}
+let subs={},gstore={},retry={};
+function rebuild(){const M={},C=new Map(),G={};for(const [gid,st] of Object.entries(gstore)){if(st.g)G[gid]={...st.g,id:gid};for(const [uid,d] of Object.entries(st.m||{})){const p=M[uid];M[uid]=p?{...p,...d,habits:{...(p.habits||{}),...(d.habits||{})},joined:[...new Set([...(p.joined||[]),gid])]}:{...d,joined:[gid]}}for(const c of st.c||[])if(!C.has(c.id))C.set(c.id,c)}members=M;groups=G;cheers=[...C.values()].sort((a,b)=>(b.at||0)-(a.at||0))}
+let rbT=null;function upd(){clearTimeout(rbT);rbT=setTimeout(()=>{rebuild();loadNames();redeem();render()},60)}
+function unsub(gid){(subs[gid]||[]).forEach(f=>{try{f()}catch(x){}});delete subs[gid];delete gstore[gid]}
+function syncSubs(){if(local||!db||!myId)return;for(const gid of me.joined){if(subs[gid])continue;gstore[gid]={m:{},c:[],g:null};const fail=()=>{unsub(gid);upd();retry[gid]=(retry[gid]||0)+1;if(retry[gid]<4)setTimeout(syncSubs,1500*retry[gid])};
+ subs[gid]=[db.doc('groups/'+gid).onSnapshot(x=>{if(!gstore[gid])return;gstore[gid].g=x.exists?x.data():null;upd()},fail),
+ db.collection('groups/'+gid+'/m').onSnapshot(x=>{if(!gstore[gid])return;const o={};x.docs.forEach(d=>{if(d.exists)o[d.id]=d.data()});gstore[gid].m=o;retry[gid]=0;upd()},fail),
+ db.collection('groups/'+gid+'/cheers').orderBy('at','desc').limit(300).onSnapshot(x=>{if(!gstore[gid])return;gstore[gid].c=x.docs.map(d=>({...d.data(),id:d.id,g:gid})).filter(c=>typeof c.to==='string'&&typeof c.from==='string');upd()},fail)]}
+ for(const gid of Object.keys(subs))if(!me.joined.includes(gid)){unsub(gid);upd()}}
+const common=to=>{const j=members[to]?.joined||[];if(curGroup&&j.includes(curGroup)&&me.joined.includes(curGroup))return curGroup;return j.find(g=>me.joined.includes(g))||''};
+const cref=c=>db.doc('groups/'+c.g+'/cheers/'+c.id);
 function save(){dirty=true;clearTimeout(timer);timer=setTimeout(flush,350)}
-async function flush(){if(saving)return;saving=true;while(dirty){dirty=false;try{if(local){localStorage.setItem('tsuzuki',JSON.stringify(me))}else{await privRef.set(JSON.parse(JSON.stringify(me)));await pubRef.set(pub())}}catch(e){console.error(e);toast('保存できませんでした。もう一度ためしてね');break}}saving=false}
+async function flush(){if(saving)return;saving=true;while(dirty){dirty=false;try{if(local){localStorage.setItem('tsuzuki',JSON.stringify(me))}else{await privRef.set(JSON.parse(JSON.stringify(me)));for(const gid of me.joined)await db.doc('groups/'+gid+'/m/'+myId).set(pubFor(gid));syncSubs()}}catch(e){console.error(e);toast('保存できませんでした。もう一度ためしてね');break}}saving=false}
 
 function loadNames(){if(!user?.profiles)return;const ids=new Set(Object.keys(members));cheers.forEach(c=>ids.add(c.from));if(myId)ids.add(myId);const need=[...ids].filter(i=>i&&!asked.has(i));if(!need.length)return;need.forEach(i=>asked.add(i));user.profiles(need).then(ps=>{for(const i of need)names[i]=ps?.[i]?.name||'';render()}).catch(()=>{})}
 
@@ -1700,19 +1775,24 @@ return `<div class="hrow ${on?'on':''} ${rest?'rest':''} ${popId===h.id?'pop':''
 ${canGrad(h)?`<button class="gradbtn" data-act="grad" data-id="${esc(h.id)}" style="margin:-2px 0 4px">${gradLabel(h)}</button>`:''}`}
 function hpinch(h){const a=!local&&myAsk(h),left=askLeft();return `<div class="hpinch solo" style="--c:${col(h.color)}"><span>昨日がぬけてる…<small>ひみつの機能：その日のうちに友達がたすけてくれたら、連続がつながります</small></span>${local?'':a?`<b>${answered(a.id)?'たすけてもらえた！':'おねがい中…'}</b>`:left>0?`<button data-act="ask" data-id="${esc(h.id)}">友達におねがい（あと${left}回）</button>`:'<b>今月のおねがいは使い切り</b>'}</div>`}
 
+function anyDay(d){return Object.values(me.habits).some(h=>h.days[d]||h.free?.[d])}
+function dayStreak(){let n=0,d=today();if(!anyDay(d))d=addDays(d,-1);while(anyDay(d)||(Object.values(me.habits).length&&Object.values(me.habits).filter(h=>!h.grad&&startOf(h)<=d).every(h=>inBreak(h,d))&&Object.values(me.habits).some(h=>!h.grad&&startOf(h)<=d))){if(anyDay(d))n++;d=addDays(d,-1);if(n>3650)break}return n}
+function moonSvg(p){const r=40,w=Math.max(0,Math.min(1,p))*2*r;return `<svg viewBox="0 0 100 100" class="moonsvg" aria-hidden="true"><defs><clipPath id="mc"><rect x="${50-r}" y="0" width="${w}" height="100"/></clipPath><radialGradient id="mg" cx="40%" cy="35%"><stop offset="0" stop-color="#fff3c4"/><stop offset=".6" stop-color="#ffd45e"/><stop offset="1" stop-color="#f0a81a"/></radialGradient></defs><circle cx="50" cy="50" r="${r}" fill="var(--mdim)"/><circle cx="50" cy="50" r="${r}" fill="url(#mg)" clip-path="url(#mc)"/><circle cx="38" cy="40" r="5" fill="#000" opacity=".06"/><circle cx="60" cy="62" r="7" fill="#000" opacity=".05"/></svg>`}
+function chain(){let s='<div class="chain" aria-label="この1週間">';const ds=[];for(let i=6;i>=0;i--)ds.push(addDays(today(),-i));ds.forEach((d,i)=>{const on=anyDay(d),prev=i>0&&anyDay(ds[i-1]);const [y,m,dd]=d.split('-').map(Number);s+=`${i?`<i class="ln ${on&&prev?'on':''}"></i>`:''}<span class="cd ${on?'on':''} ${i===6?'td':''}"><b></b><small>${i===6?'今日':WD[new Date(y,m-1,dd).getDay()]}</small></span>`});return s+'</div>'}
 function vToday(){const all=Object.values(me.habits).sort((a,b)=>a.created<b.created?-1:1),hs=all.filter(h=>!h.grad),gr=all.filter(h=>h.grad),t=today();
 const isAct=h=>dayNo(h)>=1&&!ended(h)&&!inBreak(h,t)&&(!isW(h)||wkCount(h,wkStart(t))<per(h));
 const todo=hs.filter(h=>!h.days[t]&&isAct(h)),done=hs.filter(h=>h.days[t]),rest=hs.filter(h=>!h.days[t]&&!isAct(h));
-const n=todo.length+done.length,pct=n?Math.round(done.length/n*100):0;
-const msg=!hs.length?'続けたいことを登録しよう':!n?'今日はお休みの日':!todo.length?'今日の分はぜんぶできた！':done.length?`あと${todo.length}つ！`:'タップしてスタンプを押そう';
-return `<section class="hero mini"><div class="hmoon" aria-hidden="true"></div><p class="date">${fmtDate(t)}</p><h1>${msg}</h1>${n?`<div class="goal"><div class="gbar"><i class="${pct?'':'z'}" style="width:${pct}%"></i></div><b>${done.length}/${n}</b></div>`:''}</section>
-${hs.length?'':'<div class="empty">まずは続けたいことを1つ登録してね。<br>例：英単語10個、ストレッチ、日記</div>'}
-${todo.length?`<p class="sec-t">やること</p><div class="hlist">${todo.map(h=>hrow(h)).join('')}</div>`:''}
-${done.length?`<p class="sec-t">できた</p><div class="hlist">${done.map(h=>hrow(h)).join('')}</div>`:''}
-${rest.length?`<p class="sec-t">今日はお休み</p><div class="hlist">${rest.map(h=>hrow(h,1)).join('')}</div>`:''}
-<div class="row2"><button class="b3" data-act="new">＋ 追加する</button>${all.length?'<button class="b3 ghost" data-act="share">画像でシェア</button>':''}</div>
-${hs.length?`<details class="opt"><summary>表示の設定</summary><div class="mainsel"><span>大きく出す数字</span><div class="seg">${[['total','通算（積み重ね）'],['streak','連続日数'],['months','続けた期間'],['ver','公式記録だけ']].map(([v,l])=>`<label><input type="radio" name="main" value="${v}" ${me.main===v?'checked':''}><span>${l}</span></label>`).join('')}</div></div></details>`:''}
-${gr.length?`<p class="sec-t">卒業した習慣</p><div class="list">${gr.map(h=>`<div class="grad">${TROPHY}<div data-act="detail" data-id="${esc(h.id)}"><b>${esc(h.title)}</b><span class="small mute">${fmtDate(h.grad)}に卒業・通算${total(h)}回</span></div><button class="btn line" data-act="ungrad" data-id="${esc(h.id)}">再開</button></div>`).join('')}</div>`:''}`}
+const n=todo.length+done.length,p=n?done.length/n:0,ds=dayStreak(),tot=all.reduce((a,h)=>a+total(h),0),useT=me.hero==='total';
+const msg=!hs.length?'まずは、続けたいことを1つ':!n?'今日はお休みの日':!todo.length?'今日の月が満ちた！':done.length?`あと${todo.length}つで満月`:'押すたびに、月が満ちていく';
+return `<section class="nh ${n&&!todo.length?'full':''}"><div class="nh-moon">${moonSvg(hs.length?(n?p:1):0)}</div>
+<div class="nh-n">${hs.length?`<b>${useT?tot:ds}</b><span>${useT?'回 積み重ね':'日 連続'}</span>`:'<span class="nh-hi">ようこそ</span>'}</div><p class="nh-m">${msg}</p>${hs.length?chain():''}</section>
+${hs.length?`<div class="hcl ${all.every(h=>!Object.keys(h.days).length)?'hint':''}">${[...todo,...done].map(h=>hcard(h)).join('')}${rest.map(h=>hcard(h,1)).join('')}</div>`:`<div class="first"><p>英単語、筋トレ、日記…<br>小さなことでだいじょうぶ。</p></div>`}
+<button class="addc ${hs.length?'':'big'}" data-act="new"><span>＋</span>${hs.length?'続けたいことを追加':'続けたいことを登録する'}</button>
+${gr.length?`<details class="opt"><summary>卒業した習慣（${gr.length}）</summary><div class="list">${gr.map(h=>`<div class="grad">${TROPHY}<div data-act="detail" data-id="${esc(h.id)}"><b>${esc(h.title)}</b><span class="small mute">${fmtDate(h.grad)}に卒業・通算${total(h)}回</span></div><button class="btn line" data-act="ungrad" data-id="${esc(h.id)}">再開</button></div>`).join('')}</div></details>`:''}`}
+function hsub(h,rest){const t=today(),on=!!h.days[t];if(dayNo(h)<1)return `${md(startOf(h))}からスタート`;if(rest)return brkNow(h)?'お休み中':isW(h)?`今週ぶんは達成！`:'今日はお休み';
+const s=streak(h);if(isW(h))return `今週 ${wkCount(h,wkStart(t))}/${per(h)}回${s?` · ${s}週連続`:''}`;return on?`今日やった！ · ${s}日連続`:s?`${s}日連続中`:'今日からはじめよう'}
+function hcard(h,rest){const on=!!h.days[today()],c=col(h.color),dn=dayNo(h),ic=ICONS.includes(h.icon)?h.icon:'';
+return `<div class="hc ${on?'on':''} ${rest?'rest':''} ${popId===h.id?'pop':''}" style="--c:${c}"><button class="hc-l" data-act="detail" data-id="${esc(h.id)}" aria-label="${esc(h.title)}のくわしい画面"><span class="hc-i">${ic||`<i>${esc(h.title.slice(0,1))}</i>`}</span><span class="hc-t"><b>${esc(h.title)}</b><small>${esc(hsub(h,rest))}</small></span></button><button class="hc-ck" data-act="stamp" data-id="${esc(h.id)}" aria-pressed="${on}" aria-label="${esc(h.title)}をやった" ${dn<1?'disabled':''}>${CHK2}</button></div>${canGrad(h)?`<button class="gradbtn" data-act="grad" data-id="${esc(h.id)}" style="margin:-2px 0 4px">${gradLabel(h)}</button>`:''}`}
 
 function mh(id,hid,h){const s=liveStreak(h),c=col(h.color),likes=cheers.filter(x=>x.k==='like'&&x.to===id&&x.hid===hid),liked=likes.some(x=>x.from===myId&&x.date===today()),cm=cheers.filter(x=>x.k==='c'&&x.to===id&&x.hid===hid).length,r=h.recent||[],fr=Array.isArray(h.free)?h.free:[],u=h.unit==='週'?'週':'日';
 return `<div class="mh" style="--c:${c}"><div class="mht"><b>${ico(h)}${esc(h.title)}${h.grad?' <span class="tag">卒業</span>':''}${/^\d{4}-\d{2}-\d{2}$/.test(h.start||'')&&!h.grad?(daysTo(h.start)>0?` <span class="tag day">${md(h.start)}スタート</span>`:` <span class="tag day">${1-daysTo(h.start)}日目</span>`):''}${/^\d{4}-\d{2}-\d{2}$/.test(h.brk||'')?` <span class="tag br">お休み中（〜${md(h.brk)}）</span>`:''}${h.until&&/^\d{4}-\d{2}-\d{2}$/.test(h.until)?' '+dlTag(h):''}</b>${(()=>{const hv=h.vtotal!==undefined,vs=hv?(String(h.vlast||'')>=addDays(today(),-1)?(+h.vstreak||0):0):0,vt=+h.vtotal||0,T=+h.total||0;return `<span>${me.main==='streak'?`${flame(s)}${s}${u}連続・通算${T}回`:`通算${T}回・${flame(s)}${s}${u}連続`}</span></div>${hv?`<p class="mdesc"><i class="vb">公式</i>うちRutia公式 ${vs}${u}連続・${vt}回${vs===s&&vt===T?'（ぜんぶ公式）':''}</p>`:''}`})()}${h.desc?`<p class="mdesc">${esc(h.desc)}</p>`:''}${week(d=>r.includes(d)?'d':fr.includes(d)?'f':'')}
@@ -1720,18 +1800,21 @@ return `<div class="mh" style="--c:${c}"><div class="mht"><b>${ico(h)}${esc(h.ti
 const mdata=id=>id===myId?pub():(members[id]||{});
 
 function reqCard(){return `<section class="reqcard"><h2>使わせてほしいおねがい（${reqs.length}件）</h2>${reqs.map(r=>`<div class="req"><span><b>${esc(r.name||'名前なし')}</b><br><small>${esc(r.email||'')}</small></span><button class="btn acc b3 sm" data-act="reqok" data-id="${esc(r.id)}">許可する</button><button class="btn line b3 sm" data-act="reqno" data-id="${esc(r.id)}">見送る</button></div>`).join('')}</section>`}
-async function gCode(gid){const g=groups[gid];if(!g)return'';if(typeof g.code==='string'&&g.code.length===6)return g.code;if(g.by!==myId)return'';let c=mkCode();const used=new Set(Object.values(groups).map(x=>x.code));while(used.has(c))c=mkCode();try{await db.doc('groups/'+gid).set({name:g.name,by:g.by,at:g.at||Date.now(),webhook:g.webhook||'',code:c});g.code=c;return c}catch(x){return''}}
+async function gCode(gid){const g=groups[gid];if(!g)return'';if(typeof g.code==='string'&&g.code.length===6)return g.code;if(g.by!==myId)return'';let c=mkCode();const used=new Set(Object.values(groups).map(x=>x.code));while(used.has(c))c=mkCode();try{await db.doc('groups/'+gid).set({name:g.name,by:g.by,at:g.at||Date.now(),webhook:g.webhook||'',code:c});await db.doc('codes/'+c).set({gid,by:myId});g.code=c;return c}catch(x){return''}}
 async function openGInvite(){const g=groups[curGroup];if(!g)return;const c=await gCode(curGroup);
 if(!c){openSheet('友達をさそう',`<p>このグループの招待コードは、グループを作った人（${esc(nameOf(g.by))}）がこの画面を開くと作られます。作った人に聞いてみてね。</p>`);return}
-const u=invUrl(c);openSheet('友達をさそう',`<p class="small mute" style="margin:0 0 8px">コードとリンクをまとめて送れます。開いた人は「${esc(g.name)}」に入れます。${isOwn?'':'まだRutiaを使っていない人は、管理者の許可のあとで使えるようになります。'}</p>
+const u=invUrl(c);openSheet('友達をさそう',`<p class="small mute" style="margin:0 0 8px">コードとリンクをまとめて送れます。開いた人は「${esc(g.name)}」に入れます。</p>
 <div class="codebox" aria-label="グループコード">${esc(c)}</div>
 <div class="row"><button class="btn acc" data-act="gshare" data-id="${esc(c)}">コードとリンクを送る</button><button class="btn line" data-act="gcopy" data-id="${esc(c)}">コピー</button></div>
 <details class="opt" open><summary>その場でQRコードを読み取ってもらう</summary>${qrSvg(u)}<p class="small mute" style="margin:0;text-align:center">スマホのカメラで読み取ると、招待リンクが開きます</p></details>
 <div class="linkbox" style="margin-top:10px">${esc(u)}</div>
-<p class="small mute" style="margin:12px 0 0">まだRutiaを使っていない友達がリンクを開くと、「使わせてほしい」というおねがいが管理者に届きます。許可されると、そのままこのグループに入ります。</p>`)}
-function joinByCode(raw){const c=String(raw||'').toUpperCase().replace(/[^A-Z0-9]/g,'');const g=Object.values(groups).find(x=>x.code===c);if(!g||c.length!==6){toast('そのコードのグループが見つかりませんでした');return false}
-if(!me.joined.includes(g.id)){me.joined.push(g.id);save();toast('「'+g.name+'」に参加しました')}else toast('もう参加しています');curGroup=g.id;tab='groups';closeSheet();render();return true}
-function pendingJoin(){let c='';try{c=localStorage.getItem('rutia_join')||''}catch(x){}if(!c||!gLoaded)return;try{localStorage.removeItem('rutia_join')}catch(x){}joinByCode(c)}
+<p class="small mute" style="margin:12px 0 0">まだRutiaを使っていない友達も、リンクを開いてGoogleでログインすれば、そのままこのグループに入れます。</p>`)}
+async function joinByCode(raw){const c=String(raw||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==6){toast('コードは6文字です');return false}
+let gid='';try{const s=await db.doc('codes/'+c).get();gid=s.exists?String(s.data().gid||''):''}catch(x){}
+if(!gid){toast('そのコードのグループが見つかりませんでした');return false}
+if(me.joined.includes(gid)){toast('もう参加しています')}else{me.codes=me.codes||{};me.codes[gid]=c;me.joined.push(gid);try{await db.doc('groups/'+gid+'/m/'+myId).set(pubFor(gid))}catch(x){me.joined=me.joined.filter(g=>g!==gid);toast('参加できませんでした');return false}save();syncSubs();toast('グループに参加しました');curGroup=gid;tab='groups';closeSheet();render();setTimeout(()=>openGPick(gid),400);return true}
+curGroup=gid;tab='groups';closeSheet();render();return true}
+function pendingJoin(){let c='';try{c=localStorage.getItem('rutia_join')||''}catch(x){}if(!c||local||!db)return;try{localStorage.removeItem('rutia_join')}catch(x){}joinByCode(c)}
 function vGroups(){
 if(local)return `<section class="head"><h1>グループ</h1></section><div class="empty">この画面ではみんなとの共有が使えません。ログインするとグループ機能が使えます。</div><button class="b3" data-act="login" style="width:100%;margin-top:14px">ログインする</button>`;
 const mine=me.joined.filter(g=>groups[g]);if(!mine.includes(curGroup))curGroup=mine[0]||null;
@@ -1740,7 +1823,7 @@ let body='';
 if(curGroup){const ids=Object.keys(members).filter(i=>i!==myId&&(members[i].joined||[]).includes(curGroup));ids.unshift(myId);
 const info=ids.map(id=>{const m=mdata(id),hs=Object.entries(m.habits||{}).filter(([,h])=>(h.groups||[]).includes(curGroup)&&!h.grad),d=hs.filter(([,h])=>(h.recent||[]).includes(today())).length;return{id,m,hs,d,n:hs.length}}).filter(x=>x.n>0||x.id===myId);
 const act=info.filter(x=>x.n>0),full=act.filter(x=>x.d===x.n).length,some=act.filter(x=>x.d>0).length;
-const ring=x=>{const r=x.n?x.d/x.n:0;return `<span class="gav" style="--c:${avColor(x.id)};--p:${Math.round(r*360)}deg"><span>${esc(nameOf(x.id).slice(0,1))}</span>${x.n&&x.d===x.n?`<em>${CHK2}</em>`:''}</span>`};
+const ring=x=>{const r=x.n?x.d/x.n:0;return `<span class="gav" style="--c:${avOf(x.id).c};--p:${Math.round(r*360)}deg">${avIn(x.id)}${x.n&&x.d===x.n?`<em>${CHK2}</em>`:''}</span>`};
 body=`<section class="gsum"><p class="date">今日のみんな</p><h2>${act.length?(full===act.length?'全員ぜんぶできた！':`${act.length}人中 ${some}人が今日やった`):'まだ共有中の習慣がありません'}</h2>
 <div class="gavs">${info.map(x=>`<button class="gavb" data-act="member" data-id="${esc(x.id)}">${ring(x)}<b>${esc(nameOf(x.id))}${x.id===myId?'':''}</b><small>${x.n?`${x.d}/${x.n}`:'—'}</small></button>`).join('')}</div></section>
 <div class="list">${info.map(x=>{const mx=x.hs.reduce((a,[,h])=>Math.max(a,liveStreak(h)),0);
@@ -1748,8 +1831,8 @@ return `<article class="gcard2"><header data-act="member" data-id="${esc(x.id)}"
 ${x.hs.map(([hid,h])=>{const on=(h.recent||[]).includes(today()),S=liveStreak(h),u=h.unit==='週'?'週':'日',likes=cheers.filter(c=>c.k==='like'&&c.to===x.id&&c.hid===hid),liked=likes.some(c=>c.from===myId&&c.date===today());
 return `<div class="gh ${on?'on':''}" style="--c:${col(h.color)}"><span class="hck sm">${on?CHK2:''}</span><span class="ghx"><b>${ico(h)}${esc(h.title)}</b><small>${on?'今日やった！':'まだ'} · ${S}${u}連続</small></span>${x.id===myId?`<span class="gl">${HEART}${likes.length}</span>`:`<button class="like gl ${liked?'on':''}" data-act="like" data-to="${esc(x.id)}" data-id="${esc(hid)}" aria-pressed="${liked}" aria-label="${esc(h.title)}にいいね">${HEART}${likes.length}</button>`}</div>`}).join('')}</article>`}).join('')}</div>
 <p class="small mute" style="margin:10px 4px 0">名前をタップすると、その人の部屋・1週間の記録・コメントが見られます。</p>
-<div class="row" style="margin-top:14px"><button class="btn acc" data-act="ginvite">友達をさそう</button><button class="btn line" data-act="leave" data-id="${esc(curGroup)}">${delArm==='g'+curGroup?'本当に抜ける？':'このグループを抜ける'}</button>${groups[curGroup]?.by===myId?`<button class="btn line" data-act="grename">グループ名を変える</button><button class="btn line" data-act="hook">Discord通知の設定${okHook(groups[curGroup]?.webhook)?'（設定ずみ）':''}</button>`:''}</div>`}
-return `<section class="head"><h1>グループ</h1><div class="row"><button class="ghost" data-act="profile">表示名：${esc(nameOf(myId))}</button>${isOwn?`<button class="ghost" data-act="invite">友達を招待${reqs.length?`（${reqs.length}）`:''}</button>`:''}</div></section>${isOwn&&reqs.length?reqCard():''}${askList()}${openAsks().length?'<h2>メンバー</h2>':''}
+<div class="row" style="margin-top:14px"><button class="btn acc" data-act="gpick">見せる習慣を選ぶ</button><button class="btn acc" data-act="ginvite">友達をさそう</button><button class="btn line" data-act="leave" data-id="${esc(curGroup)}">${delArm==='g'+curGroup?'本当に抜ける？':'このグループを抜ける'}</button>${groups[curGroup]?.by===myId?`<button class="btn line" data-act="grename">グループ名を変える</button><button class="btn line" data-act="hook">Discord通知の設定${okHook(groups[curGroup]?.webhook)?'（設定ずみ）':''}</button>`:''}</div>`}
+return `<section class="head"><h1>グループ</h1><div class="row"><button class="ghost" data-act="profile">表示名：${esc(nameOf(myId))}</button></div></section>${askList()}${openAsks().length?'<h2>メンバー</h2>':''}
 ${mine.length?`<div class="chips">${mine.map(g=>`<button class="chip ${g===curGroup?'on':''}" data-act="grp" data-id="${esc(g)}">${esc(groups[g].name)}</button>`).join('')}</div>${body}`:'<div class="empty">まだグループに入っていません。グループを作るか、友達にもらった招待リンク・グループコードで参加しよう。<br>自分の習慣は「共有するグループ」を選んだものだけ見えます。</div>'}
 <div class="row" style="margin-top:14px"><button class="add" data-act="newgroup" style="flex:1;margin:0">＋ グループを作る</button><button class="add" data-act="codejoin" style="flex:1;margin:0">コードで参加</button></div>`}
 
@@ -1868,21 +1951,23 @@ return `<section class="head"><h1>おうえん</h1></section>${local?'':askList(
 function render(){const m=$('#main');if(tab==='today')m.innerHTML=vToday();else if(tab==='groups')m.innerHTML=vGroups();else if(tab==='room')m.innerHTML=vRoom();else m.innerHTML=vInbox();
 const unread=mine().filter(c=>c.at>lastSeen).length+(local?0:openAsks().length);
 document.querySelectorAll('#tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.tab===tab);b.querySelector('.badge')?.remove();if(b.dataset.tab==='inbox'&&unread&&tab!=='inbox'){const s=document.createElement('span');s.className='badge';s.textContent=unread;b.appendChild(s)}});
-{const hs=Object.values(me.habits).filter(h=>!h.grad),mx=hs.reduce((a,h)=>Math.max(a,streak(h)),0),lit=hs.some(h=>h.days[today()]);if(me.main==='streak'){$('#sFlame').innerHTML=flame(lit?1:0).replace(/17/g,'24')+mx;$('#sFlame').title='いちばん長い連続'}else{$('#sFlame').innerHTML=STAMPI+Object.values(me.habits).reduce((a,h)=>a+total(h),0);$('#sFlame').title='通算スタンプ数'}$('#sCoin').innerHTML=COIN+coins();$('#sTick').innerHTML=TICKET+askLeft()}
+{const hs=Object.values(me.habits).filter(h=>!h.grad),mx=hs.reduce((a,h)=>Math.max(a,streak(h)),0),lit=hs.some(h=>h.days[today()]);if(me.main==='streak'){$('#sFlame').innerHTML=flame(lit?1:0).replace(/17/g,'24')+mx;$('#sFlame').title='いちばん長い連続'}else{$('#sFlame').innerHTML=STAMPI+Object.values(me.habits).reduce((a,h)=>a+total(h),0);$('#sFlame').title='通算スタンプ数'}$('#sCoin').innerHTML=COIN+coins();{const a=avOf(myId||'me');$('#meBtn').innerHTML=`<span class="mav" style="--c:${a.c}">${a.e||esc((me.nick||'わ').slice(0,1))}</span><b>${esc(me.nick||'プロフィール')}</b>`}{const t=me.ui||'dark';if(t==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t}$('#sTick').innerHTML=TICKET+askLeft()}
 popId=null;if(live&&!$('#sheet').hidden)$('#slive').innerHTML=live()}
 
 function openSheet(title,html,liveFn){$('#stitle').textContent=title;$('#sbody').innerHTML=html;live=liveFn||null;$('#slive').innerHTML=live?live():'';$('#sheet').hidden=false;$('#sheet .panel').scrollTop=0}
-function closeSheet(){curDetail=null;$('#sheet').hidden=true;live=null;delArm=null}
+function closeSheet(){curDetail=null;dLast=null;$('#sheet').hidden=true;live=null;delArm=null}
 let tt=null;function toast(msg,gift){const t=$('#toast');t.innerHTML=(gift?GIFT:'')+'<span></span>';t.querySelector('span').textContent=msg;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,gift?3200:1800)}
 
-function habitForm(h){const g=me.joined.filter(x=>groups[x]);const c=h?.color||COLORS[Object.keys(me.habits).length%COLORS.length];
-return `<form data-form="habit" data-id="${esc(h?.id||'')}">
-<label>なにを続ける？<input type="text" name="title" maxlength="40" required value="${esc(h?.title||'')}" placeholder="例：英単語を10個おぼえる"></label>
-<div><b style="font-size:14px">マーク</b><div class="icons" role="radiogroup" aria-label="マーク"><label><input type="radio" name="icon" value="" ${ICONS.includes(h?.icon)?'':'checked'}><span class="none">なし</span></label>${ICONS.map(x=>`<label><input type="radio" name="icon" value="${x}" ${h?.icon===x?'checked':''} aria-label="マーク ${x}"><span>${x}</span></label>`).join('')}</div></div>
-<div><b style="font-size:14px">ペース</b><div class="seg"><label><input type="radio" name="mode" value="day" ${h?.mode!=='week'?'checked':''}><span>毎日</span></label><label><input type="radio" name="mode" value="week" ${h?.mode==='week'?'checked':''}><span>週に◯回</span></label><select name="per" aria-label="週の回数">${[1,2,3,4,5,6].map(v=>`<option value="${v}" ${v===(+h?.per||3)?'selected':''}>週${v}回</option>`).join('')}</select></div><p class="small mute" style="margin:6px 0 0">週に◯回は、月曜〜日曜で回数を達成すると「1週連続」になります</p></div>
-<div><b style="font-size:14px">色</b><div class="colors" style="margin-top:6px">${COLORS.map(x=>`<label style="--c:${x}"><input type="radio" name="color" value="${x}" ${x===c?'checked':''} aria-label="色 ${x}"><span></span></label>`).join('')}</div></div>
-${g.length?`<div><b style="font-size:14px">共有するグループ</b><small class="mute" style="display:block;font-size:12px">チェックなしは自分だけ</small><div class="checks" style="margin-top:6px">${g.map(x=>`<label><input type="checkbox" name="groups" value="${esc(x)}" ${h?.groups?.includes(x)?'checked':''}>${esc(groups[x].name)}</label>`).join('')}</div></div>`:''}
-<details class="opt more"${h?' open':''}><summary>くわしく設定する（ルール・はじめる日・引き継ぎ・ゴール・数値の目標・期限）</summary><div class="list" style="gap:14px;margin-top:8px">
+function habitForm(h){icTouched=false;const g=me.joined.filter(x=>groups[x]);const c=h?.color||COLORS[Object.keys(me.habits).length%COLORS.length];const ic=ICONS.includes(h?.icon)?h.icon:'';const cnt=x=>Object.values(members).filter(m=>(m.joined||[]).includes(x)&&m!==members[myId]).length;
+return `<form data-form="habit" data-id="${esc(h?.id||'')}" class="hform">
+<div class="hf-top"><button type="button" class="hf-ic" data-act="icpick" aria-expanded="false" aria-controls="hfIcons"><span id="hfIc">${ic||'＋'}</span><small>マーク</small></button>
+<label class="hf-t"><span class="hf-l">なにを続ける？</span><input type="text" name="title" id="hfTitle" maxlength="40" required value="${esc(h?.title||'')}" placeholder="例：英単語を10個おぼえる" autocomplete="off"></label></div>
+<div class="icons" id="hfIcons" hidden role="radiogroup" aria-label="マーク"><label><input type="radio" name="icon" value="" ${ic?'':'checked'}><span class="none">なし</span></label>${ICONS.map(x=>`<label><input type="radio" name="icon" value="${x}" ${ic===x?'checked':''} aria-label="マーク ${x}"><span>${x}</span></label>`).join('')}</div>
+${h?'':`<div class="sugg" aria-label="よくある例"><span class="hf-s">たとえば</span>${SUGG.map(([t,i])=>`<button type="button" class="sg" data-act="sugg" data-t="${t}" data-i="${i}">${i} ${t}</button>`).join('')}</div>`}
+<div class="hf-sec"><span class="hf-l">どれくらいのペース？</span><div class="pace"><label><input type="radio" name="mode" value="day" ${h?.mode!=='week'?'checked':''}><span><b>毎日</b><small>1日1回、まるを押す</small></span></label><label><input type="radio" name="mode" value="week" ${h?.mode==='week'?'checked':''}><span><b>週に<select name="per" aria-label="週の回数">${[1,2,3,4,5,6].map(v=>`<option value="${v}" ${v===(+h?.per||3)?'selected':''}>${v}</option>`).join('')}</select>回</b><small>月〜日で回数をこなす</small></span></label></div></div>
+${g.length?`<div class="hf-sec"><span class="hf-l">だれに見せる？</span><div class="who">${g.map(x=>`<label><input type="checkbox" name="groups" value="${esc(x)}" ${h?.groups?.includes(x)?'checked':''}><span><b>${esc(groups[x].name)}</b><small>グループのみんなに見える</small><i class="ck" aria-hidden="true">${CHK2}</i></span></label>`).join('')}</div><p class="hf-s" style="margin:6px 2px 0">どれも選ばなければ、自分だけの記録になります</p></div>`:''}
+<div class="hf-sec"><span class="hf-l">色</span><div class="colors">${COLORS.map(x=>`<label style="--c:${x}"><input type="radio" name="color" value="${x}" ${x===c?'checked':''} aria-label="色 ${x}"><span></span></label>`).join('')}</div></div>
+<details class="opt more hf-more"><summary>くわしく設定する<small>ルール・はじめる日・引き継ぎ・ゴール・数値の目標・期限</small></summary><div class="list" style="gap:14px;margin-top:8px">
 <label>内容・ルール<small>あとからいつでも変えられます</small><textarea name="desc" maxlength="300" placeholder="例：通勤中にアプリで。休日は5個でOK">${esc(h?.desc||'')}</textarea></label>
 <label>大きく見せるもの<small>ホームとシェア画像でいちばん目立たせる数字。やる気が出るものは人それぞれなので、習慣ごとに選べます</small><select name="show">${[['','表示の設定に合わせる'],['streak','連続日数'],['total','通算回数（積み重ね）'],['months','続けた期間（◯か月）'],['goal','数値の目標（体重など）'],['ver','公式記録']].map(([v,l])=>`<option value="${v}" ${(h?.show||'')===v?'selected':''}>${l}</option>`).join('')}</select></label>
 <label>はじめる日<small>未来の日付にすると、その日からスタート。「◯日目」はこの日から数えます</small><input type="date" name="start" value="${esc(h?(startOf(h)):today())}"></label>
@@ -1891,23 +1976,32 @@ ${g.length?`<div><b style="font-size:14px">共有するグループ</b><small cl
 <div><b style="font-size:14px">数値の目標（なくてもOK）</b><p class="small mute" style="margin:4px 0 8px">減量・貯金・読んだページ数など。くわしい画面で毎日の数値を記録できて、目標まであといくつかがわかります。数値は友達には見えません。</p><div class="two"><label>なにを測る？<input type="text" name="gname" maxlength="12" placeholder="例：体重" value="${esc(h?.goalv?.name||'')}"></label><label>単位<input type="text" name="gunit" maxlength="6" placeholder="例：kg" value="${esc(h?.goalv?.unit||'')}"></label><label>スタート<input type="number" name="gstart" step="any" inputmode="decimal" placeholder="例：62" value="${esc(h?.goalv?.start??'')}"></label><label>目標<input type="number" name="gtarget" step="any" inputmode="decimal" placeholder="例：57" value="${esc(h?.goalv?.target??'')}"></label></div></div>
 <label>期限（なくてもOK）<small>資格の試験日など、終わりが決まっているもの。過ぎたら「卒業」できます</small><input type="date" name="until" value="${esc(h?.until||'')}"></label>
 </div></details>
-<button class="btn acc" type="submit">${h?'変更を保存':'登録する'}</button></form>`}
+<div class="hf-go"><button class="b3 hf-sub" type="submit">${h?'変更を保存':'登録する'}</button></div></form>`}
 
-function detail(id){const h=me.habits[id];if(!h)return;curDetail=id;setTimeout(()=>{if(!local&&db&&curDetail===id)loadPhotos(h,id)},0);const s=streak(h);let cal='';const t=today();for(let i=27;i>=0;i--){const d=addDays(t,-i),day=+d.split('-')[2],on=!!h.days[d],cl=on?'d':h.free?.[d]?'f':inBreak(h,d)?'b':'';cal+=i<7&&d>=startOf(h)?`<button class="${cl}" data-act="day" data-id="${esc(id)}" data-d="${d}" aria-pressed="${on}" aria-label="${fmtDate(d)}">${day}</button>`:`<span class="${cl}">${day}</span>`}
-const memos=Object.entries(h.memos||{}).sort((a,b)=>a[0]<b[0]?1:-1).slice(0,30);
-openSheet(h.title,`<div style="--c:${col(h.color)}"><div class="stats"><div><b>${total(h)}</b>通算（回）</div><div><b>${s}</b>いまの連続（${unit(h)}）</div><div><b>${Math.max(h.best||0,s)}</b>最高（${unit(h)}）</div></div>
-<p class="small mute" style="margin:0 0 10px">${dayNo(h)<1?`${fmtDate(startOf(h))}スタート（あと${1-dayNo(h)}日）`:`${dayNo(h)}日目（${fmtDate(startOf(h))}にアプリで開始${h.init&&!isW(h)?`・前の${h.init}日を引き継ぎ`:''}）`}${h.until?`（全${spanDays(h)}日）`:''}・${isW(h)?`週${per(h)}回ペース・今週${wkCount(h,wkStart(today()))}回`:'毎日'}・${h.goal>0?`通算${h.goal}回で卒業`:'ずっと続ける'}${h.until?`・期限 ${fmtDate(h.until)}`:''}${h.grad?`・${fmtDate(h.grad)}に卒業`:''}　紫の斜線は友達にたすけてもらった日、灰色の斜線はお休み期間</p>
-${h.grad?`<div class="row" style="margin-bottom:12px"><button class="btn line" data-act="ungrad" data-id="${esc(id)}">再開する</button></div>`:canGrad(h)?`<div class="row" style="margin-bottom:12px"><button class="gradbtn" data-act="grad" data-id="${esc(id)}">${gradLabel(h)}</button></div>`:''}
-${goalCard(h,id)}<div class="vbox"><span class="vb">公式</span><div><b>Rutia公式記録：${vStreak(h)}${unit(h)}連続・通算${vTotal(h)}回</b><small>その日のうちに押したスタンプだけを数えます。引き継ぎ・過去の入力・押し忘れの修正（自己申告）はふくみません。コインと友達に見える数字はこちらです。</small></div></div>
-<p class="small mute" style="margin:0 0 6px">最近4週間（直近7日は押し忘れを直せます）</p><div class="cal">${cal}</div></div><div class="row" style="margin-top:10px"><button class="btn line b3 sm" data-act="past" data-id="${esc(id)}">過去の記録を入れる</button></div>
-${needsHelp(h)?hpinch(h):''}<form data-form="memo" data-id="${esc(id)}" style="margin-top:16px"><label>今日のメモ<textarea name="memo" maxlength="400" placeholder="例：今日は電車で15分">${esc(h.memos?.[today()]||'')}</textarea></label><button class="btn line" type="submit">メモを保存</button></form>
-${memos.length?`<h2>メモ</h2><div class="memos">${memos.map(([d,m])=>`<div><b>${fmtDate(d)}</b>${esc(m)}</div>`).join('')}</div>`:''}
-<div class="row" style="margin-top:14px"><button class="btn acc" data-act="share" data-id="${esc(id)}">この記録を画像でシェア</button></div>${photoSection(h,id)}
-${evSection(h,id)}
-<h2>お休み期間</h2><p class="small mute" style="margin:-4px 0 10px">旅行・試験・繁忙期など、前もってわかっている「できない期間」。この間は連続が切れず、今日のやることにも入りません。今日以降の日だけ登録できます。</p>
+let dTab='rec',dLast=null;
+function detail(id){const h=me.habits[id];if(!h)return;if(dLast!==id){dTab='rec';dLast=id}curDetail=id;setTimeout(()=>{if(!local&&db&&curDetail===id&&dTab==='memo')loadPhotos(h,id)},0);const s=streak(h);let cal='';const t=today();for(let i=27;i>=0;i--){const d=addDays(t,-i),day=+d.split('-')[2],on=!!h.days[d],cl=on?'d':h.free?.[d]?'f':inBreak(h,d)?'b':'';cal+=i<7&&d>=startOf(h)?`<button class="${cl}" data-act="day" data-id="${esc(id)}" data-d="${d}" aria-pressed="${on}" aria-label="${fmtDate(d)}">${day}</button>`:`<span class="${cl}">${day}</span>`}
+const memos=Object.entries(h.memos||{}).sort((a,b)=>a[0]<b[0]?1:-1).slice(0,30),ic=ICONS.includes(h.icon)?h.icon:'';
+const tabs=`<div class="dtabs" role="tablist">${[['rec','記録'],['memo','メモ・写真'],['set','設定']].map(([k,l])=>`<button role="tab" aria-selected="${dTab===k}" class="${dTab===k?'on':''}" data-act="dtab" data-t="${k}">${l}</button>`).join('')}</div>`;
+let body='';
+if(dTab==='rec'){body=`<div class="dhero"><span class="hc-i big">${ic||`<i>${esc(h.title.slice(0,1))}</i>`}</span><div class="dnum"><b>${s}</b><span>${unit(h)}連続</span></div><p class="dsub">${dayNo(h)<1?`${fmtDate(startOf(h))}からスタート（あと${1-dayNo(h)}日）`:`${dayNo(h)}日目 · ${isW(h)?`週${per(h)}回ペース（今週${wkCount(h,wkStart(today()))}回）`:'毎日'}`}</p></div>
+<div class="dstats"><div><b>${total(h)}</b><small>通算（回）</small></div><div><b>${Math.max(h.best||0,s)}</b><small>最高（${unit(h)}）</small></div><div><b>${vStreak(h)}</b><small>公式の連続</small></div></div>
+${h.grad?`<div class="row"><button class="btn line" data-act="ungrad" data-id="${esc(id)}">再開する</button></div>`:canGrad(h)?`<button class="gradbtn" data-act="grad" data-id="${esc(id)}">${gradLabel(h)}</button>`:''}
+${needsHelp(h)?hpinch(h):''}
+<div class="dsec"><span class="hf-l">最近4週間</span><div class="cal">${cal}</div><p class="hf-s" style="margin:6px 2px 0">直近7日は、日付を押すと押し忘れを直せます</p></div>
+${goalCard(h,id)}
+<details class="opt"><summary>「公式の記録」ってなに？</summary><p class="hf-s" style="margin:4px 2px">その日のうちに押したスタンプだけを数えた記録です（公式 ${vStreak(h)}${unit(h)}連続・通算${vTotal(h)}回）。引き継ぎ・過去の入力・押し忘れの修正はふくみません。コインと友達に見える数字はこちらです。紫の斜線は友達にたすけてもらった日、灰色の斜線はお休みの日です。</p></details>
+<div class="row"><button class="b3 ghost" data-act="share" data-id="${esc(id)}">画像でシェア</button><button class="b3 ghost" data-act="past" data-id="${esc(id)}">過去の記録を入れる</button></div>`}
+else if(dTab==='memo'){body=`<form data-form="memo" data-id="${esc(id)}" class="dsec"><label><span class="hf-l">今日のメモ</span><textarea name="memo" maxlength="400" placeholder="例：今日は電車で15分">${esc(h.memos?.[today()]||'')}</textarea></label><button class="b3" type="submit" style="width:100%">メモを保存</button></form>
+${photoSection(h,id)}
+${memos.length?`<div class="dsec"><span class="hf-l">これまでのメモ</span><div class="memos">${memos.map(([d,m])=>`<div><b>${fmtDate(d)}</b>${esc(m)}</div>`).join('')}</div></div>`:''}`}
+else{body=`${habitForm(h)}
+<details class="opt"><summary>予定（試験日など）</summary>${evSection(h,id)}</details>
+<details class="opt"><summary>お休み期間（旅行・試験前など）</summary><p class="hf-s" style="margin:4px 2px 10px">前もってわかっている「できない期間」。この間は連続が切れず、今日のやることにも入りません。</p>
 ${(h.breaks||[]).length?`<div class="list" style="gap:8px;margin-bottom:12px">${h.breaks.map((b,i)=>`<div class="brk"><span>${fmtDate(b.from)}〜${fmtDate(b.to)}${b.note?'　'+esc(b.note):''}</span>${b.to>=today()?`<button class="btn line b3 sm" data-act="delbrk" data-id="${esc(id)}" data-i="${i}">消す</button>`:''}</div>`).join('')}</div>`:''}
-<form data-form="brk" data-id="${esc(id)}"><div class="two"><label>から<input type="date" name="from" min="${today()}" required></label><label>まで<input type="date" name="to" min="${today()}" required></label></div><label>メモ<input type="text" name="note" maxlength="30" placeholder="例：試験前の追い込み、出張"></label><div class="checks"><label><input type="checkbox" name="all" value="1">ほかの習慣にも同じお休み期間を入れる</label></div><button class="btn line" type="submit">お休み期間を追加</button></form>
-<h2>内容を編集</h2>${habitForm(h)}<div class="row" style="margin-top:14px"><button class="btn warn" data-act="del" data-id="${esc(id)}">${delArm===id?'本当に削除する？（もう一度押す）':'この習慣を削除'}</button></div>`)}
+<form data-form="brk" data-id="${esc(id)}"><div class="two"><label>から<input type="date" name="from" min="${today()}" required></label><label>まで<input type="date" name="to" min="${today()}" required></label></div><label>メモ<input type="text" name="note" maxlength="30" placeholder="例：試験前の追い込み、出張"></label><div class="checks"><label><input type="checkbox" name="all" value="1">ほかの習慣にも同じお休み期間を入れる</label></div><button class="btn line" type="submit">お休み期間を追加</button></form></details>
+<div class="row" style="margin-top:18px"><button class="btn warn" data-act="del" data-id="${esc(id)}">${delArm===id?'本当に削除する？（もう一度押す）':'この習慣を削除'}</button></div>`}
+const keep=$('#sheet .panel')?.scrollTop||0,same=!$('#sheet').hidden&&$('#stitle').textContent===h.title;
+openSheet(h.title,`<div style="--c:${col(h.color)}">${tabs}<div class="dbody">${body}</div></div>`);if(same)$('#sheet .panel').scrollTop=keep}
 
 async function openInvite(){if(!db||!isOwn)return;let l=[];try{const s=await db.doc('config/allow').get();l=s.exists?(s.data().emails||[]):[]}catch(x){}
 openSheet('友達を招待',`<p class="small mute" style="margin:0 0 12px">ここに入れたGoogleアカウントのメールアドレスの人だけが、ログインしてRutiaを使えます。招待したら、サイトのURLを友達に送ってね。</p><form data-form="allow"><label>友達のGmailアドレス<input type="text" name="email" inputmode="email" autocomplete="off" placeholder="例：friend@gmail.com" required></label><button class="btn acc" type="submit">招待する</button></form>
@@ -1929,18 +2023,26 @@ openSheet(`${nameOf(to)}の「${h.title}」`,`<form data-form="comment" data-to=
 function member(id){const m=mdata(id);const shared=Object.entries(m.habits||{}).filter(([,h])=>(h.groups||[]).some(g=>me.joined.includes(g)));
 openSheet(`${nameOf(id)}の部屋`,`<div class="roomwrap">${room(cfgOf(m))}</div>`,()=>`<div class="mcard" style="margin-top:12px">${shared.length?shared.map(([hid,h])=>mh(id,hid,h)).join(''):'<p class="small mute">共有中の習慣はまだありません</p>'}</div>`)}
 
-async function askHelp(hid){const h=me.habits[hid];if(!h||!db||askLeft()<=0||!needsHelp(h)||myAsk(h))return;if(!me.joined.length){toast('おねがいするには、グループに入っている必要があります');return}try{await db.collection('cheers').add({k:'ask',to:'*',from:myId,hid,title:h.title.slice(0,40),date:addDays(today(),-1),at:Date.now()});me.asks=me.asks||{};me.asks[ym()]=(+me.asks[ym()]||0)+1;save();render();toast('グループの友達におねがいしました')}catch(x){toast('おねがいできませんでした')}}
-async function helpAsk(id){const c=cheers.find(x=>x.id===id&&x.k==='ask');if(!c||!db)return;const w=wkStart(today());if(me.helpWeek===w){toast('おたすけは週に1回までです');return}try{await db.collection('cheers').add({k:'help',to:c.from,from:myId,ask:id,hid:c.hid,date:c.date,at:Date.now()});me.helpWeek=w;me.claimed['help:'+w]=20;save();render();toast(`${nameOf(c.from)}さんをたすけました +20コイン`,true)}catch(x){toast('たすけられませんでした')}}
+async function askHelp(hid){const h=me.habits[hid];if(!h||!db||askLeft()<=0||!needsHelp(h)||myAsk(h))return;if(!me.joined.length){toast('おねがいするには、グループに入っている必要があります');return}const gs=(h.groups||[]).filter(g=>me.joined.includes(g)),tg=gs.length?gs:me.joined,aid=['A',safe(myId),safe(hid),addDays(today(),-1)].join('.');try{for(const g of tg)await db.doc('groups/'+g+'/cheers/'+aid).set({k:'ask',to:'*',from:myId,hid,title:h.title.slice(0,40),date:addDays(today(),-1),at:Date.now()});me.asks=me.asks||{};me.asks[ym()]=(+me.asks[ym()]||0)+1;save();render();toast('グループの友達におねがいしました')}catch(x){toast('おねがいできませんでした')}}
+async function helpAsk(id){const c=cheers.find(x=>x.id===id&&x.k==='ask');if(!c||!db)return;const w=wkStart(today());if(me.helpWeek===w){toast('おたすけは週に1回までです');return}try{await db.collection('groups/'+c.g+'/cheers').add({k:'help',to:c.from,from:myId,ask:id,hid:c.hid,date:c.date,at:Date.now()});me.helpWeek=w;me.claimed['help:'+w]=20;save();render();toast(`${nameOf(c.from)}さんをたすけました +20コイン`,true)}catch(x){toast('たすけられませんでした')}}
 function redeem(){if(!myId||local)return;const got=[];for(const c of cheers){if(c.k!=='help'||c.to!==myId||c.from===myId||me.redeemed.includes(c.id))continue;if(!cheers.some(a=>a.id===c.ask&&a.k==='ask'&&a.from===myId))continue;me.redeemed.push(c.id);const h=me.habits[c.hid];if(h&&/^\d{4}-\d{2}-\d{2}$/.test(String(c.date))){h.free=h.free||{};h.free[c.date]=1;got.push(nameOf(c.from))}}if(got.length){me.redeemed=me.redeemed.slice(-300);save();toast(`${[...new Set(got)].join('・')}さんがたすけてくれました！連続がつながりました`,true);render()}}
-async function toggleLike(to,hid){const id=['L',safe(to),safe(hid),today(),safe(myId)].join('.');const ref=db.collection('cheers').doc(id);try{if(cheers.some(c=>c.id===id))await ref.delete();else await ref.set({k:'like',to,hid,date:today(),from:myId,at:Date.now()})}catch(e){toast('いいねできませんでした')}}
+async function toggleLike(to,hid){const id=['L',safe(to),safe(hid),today(),safe(myId)].join('.');const ex=cheers.find(c=>c.id===id),g=ex?.g||common(to);if(!g)return;const ref=db.doc('groups/'+g+'/cheers/'+id);try{if(ex)await ref.delete();else await ref.set({k:'like',to,hid,date:today(),from:myId,at:Date.now()})}catch(e){toast('いいねできませんでした')}}
 
 const okHook=u=>typeof u==='string'&&/^https:\/\/(discord|discordapp)\.com\/api\/webhooks\/\d+\/[\w-]+$/.test(u);
 const dsafe=t=>String(t||'').replace(/[*_`~|@<>\\]/g,'').slice(0,40);
 function postHook(url,content,users){const fd=new FormData();fd.append('payload_json',JSON.stringify({content,allowed_mentions:{users:users||[]}}));return fetch(url,{method:'POST',body:fd,mode:'no-cors'})}
 function discordDone(h,n,l){if(local||!db||me.discord?.done===false)return;for(const gid of (h.groups||[])){const g=groups[gid];if(!g||!okHook(g.webhook)||!me.joined.includes(gid))continue;postHook(g.webhook,`✅ **${dsafe(me.nick||names[myId]||'メンバー')}** が「${dsafe(h.title)}」をやったよ！（${n}${l}）`).catch(()=>{})}}
 function stampDay(id,d){const h=me.habits[id];if(!h)return;const late=d!==today();if(h.days[d]){delete h.days[d];if(h.late)delete h.late[d];if(h.past)delete h.past[d];toast('スタンプを取り消しました')}else{h.days[d]=1;if(late){h.late=h.late||{};h.late[d]=1}const s=streak(h),tt=total(h),vs=vStreak(h),vt=vTotal(h);h.best=Math.max(h.best||0,s);
-if(late){toast('あとから記録しました（公式記録・コインにはふくまれません）')}else{const dn0=dotNum(h);let msg=`${dn0.n}${dn0.l}！ +10 コイン`,gift=false,bonus=0;for(const [m,b] of MILES){const k=id+':'+m;if(vs>=m&&!me.claimed[k]){me.claimed[k]=b;bonus+=b;msg=`公式${m}${unit(h)}連続！ごほうび +${bonus+10} コイン`;gift=true}}if(vt>0&&vt%50===0&&!me.claimed[id+':t'+vt]){me.claimed[id+':t'+vt]=100;bonus+=100;msg=`公式通算${vt}回！ごほうび +${bonus+10} コイン`;gift=true}if(h.goal>0&&tt===h.goal&&!h.grad){msg+='　目標達成、卒業できるよ';gift=true}popId=id;toast(msg,gift);discordDone(h,dn0.n,dn0.l)}}save();render()}
+if(late){toast('あとから記録しました（公式記録・コインにはふくまれません）')}else{const dn0=dotNum(h),again=(h.cd&&today() in h.cd)||(me.cday?.[today()]||0)>=DCAP;let msg=`${dn0.n}${dn0.l}！${again?'':' +10 コイン'}`,gift=false,bonus=0;for(const [m,b] of MILES){const k=id+':'+m;if(vs>=m&&!me.claimed[k]){me.claimed[k]=b;bonus+=b;msg=`公式${m}${unit(h)}連続！ごほうび +${bonus+10} コイン`;gift=true}}if(vt>0&&vt%50===0&&!me.claimed[id+':t'+vt]){me.claimed[id+':t'+vt]=100;bonus+=100;msg=`公式通算${vt}回！ごほうび +${bonus+10} コイン`;gift=true}if(h.goal>0&&tt===h.goal&&!h.grad){msg+='　目標達成、卒業できるよ';gift=true}popId=id;toast(msg,gift);discordDone(h,dn0.n,dn0.l)}}save();render()}
 
+let icTouched=false;
+document.addEventListener('pointerdown',e=>{const sel=e.target.closest?.('.pace select');if(sel){const r=sel.closest('label').querySelector('input[name=mode]');if(r)r.checked=true}});
+document.addEventListener('change',e=>{const t=e.target;if((t.name==='av'||t.name==='avc')&&$('#pfAv')){const f=t.form;const v=f.querySelector('input[name=av]:checked')?.value,c=f.querySelector('input[name=avc]:checked')?.value;$('#pfAv').textContent=v||(f.nick.value||'わ').slice(0,1);if(c)$('#pfAv').style.setProperty('--c',c)}if(t.name==='per'&&t.closest('.pace')){const r=t.closest('label').querySelector('input[name=mode]');if(r)r.checked=true}if(t.name==='icon'&&t.closest('#hfIcons')){icTouched=true;const d=$('#hfIc');if(d)d.textContent=t.value||'＋'}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id!=='hfTitle'||icTouched)return;const cur=document.querySelector('#hfIcons input:checked');if(cur&&cur.value&&cur.dataset.auto!=='1')return;const g=guessIcon(t.value);const r=document.querySelector(`#hfIcons input[value="${g}"]`);if(r){r.checked=true;r.dataset.auto='1';$('#hfIc').textContent=g||'＋'}});
+function openGPick(gid,n=0){const g=groups[gid];const hs=Object.values(me.habits).filter(h=>!h.grad);if(!g){if(n<15)setTimeout(()=>openGPick(gid,n+1),300);return}if(!hs.length){toast('「きょう」で習慣を登録すると、ここで見せられます');return}
+openSheet('「'+g.name+'」に見せる習慣',`<form data-form="gpick" data-id="${esc(gid)}" class="hform"><p class="hf-s" style="margin:0">選んだ習慣だけ、このグループのみんなに「今日やったか」と連続日数が見えます。メモ・写真・数値は見えません。</p>
+<div class="who">${hs.map(h=>`<label><input type="checkbox" name="h" value="${esc(h.id)}" ${(h.groups||[]).includes(gid)?'checked':''}><span><b>${ico(h)}${esc(h.title)}</b><small>${esc(subline(h))}</small><i class="ck" aria-hidden="true">${CHK2}</i></span></label>`).join('')}</div>
+<div class="hf-go"><button class="b3 hf-sub" type="submit">これで決定</button></div></form>`)}
 document.addEventListener('click',async e=>{const tb=e.target.closest('[data-tab]');if(tb){tab=tb.dataset.tab;if(tab==='inbox'){lastSeen=Date.now();try{localStorage.setItem('tz_seen',lastSeen)}catch(x){}}delArm=null;render();scrollTo(0,0);return}
 const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,id=el.dataset.id;
 if(a==='close'){closeSheet();return}
@@ -1952,7 +2054,7 @@ else if(a==='pastmon'){if(/^\d{4}-\d{2}$/.test(el.dataset.m||'')){pastM=el.datas
 else if(a==='pastday'){const h=me.habits[id],d=el.dataset.d;if(h&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<today()){h.past=h.past||{};if(h.days[d]){delete h.days[d];delete h.past[d]}else{h.days[d]=1;h.past[d]=1}h.best=Math.max(h.best||0,streak(h));save();render();pastSheet(id)}}
 else if(a==='new')openSheet('続けたいことを追加',habitForm(null));
 else if(a==='memo'){const h=me.habits[id];openSheet(`${h.title}のメモ`,`<form data-form="memo" data-id="${esc(id)}"><label>${fmtDate(today())}<textarea name="memo" maxlength="400" placeholder="例：今日は電車で15分。むずかしかった単語：ephemeral">${esc(h.memos?.[today()]||'')}</textarea></label><button class="btn acc" type="submit">保存</button></form>`)}
-else if(a==='del'){if(delArm!==id){delArm=id;detail(id);return}const h=me.habits[id];me.extra=(me.extra||0)+realStamps(h)*10;delete me.habits[id];delArm=null;closeSheet();save();render();toast('削除しました（コインはそのまま）')}
+else if(a==='del'){if(delArm!==id){delArm=id;detail(id);return}const h=me.habits[id];coinSync(h);me.extra=(me.extra||0)+h.cn*10;delete me.habits[id];delArm=null;closeSheet();save();render();toast('削除しました（コインはそのまま）')}
 else if(a==='buy'){const it=ITEMS.find(i=>i.id===id);if(it&&!me.owned.includes(id)&&coins()>=it.p){me.owned.push(id);me.hidden=me.hidden.filter(x=>x!==id);me.equip[it.s]=id;save();render();toast(`${it.n}を部屋に置きました`,true)}}
 else if(a==='equip'){const it=ITEMS.find(i=>i.id===id);if(it&&me.owned.includes(id)){me.hidden=me.hidden.filter(x=>x!==id);me.equip[it.s]=id;save();render()}}
 else if(a==='wallp'){if(WALLP.some(([v])=>v===id)){me.wallp=id;save();render()}}
@@ -1960,18 +2062,32 @@ else if(a==='floorp'){if(FLOORP.some(([v])=>v===id)){me.floorp=id;save();render(
 else if(a==='hide'){if(!me.hidden.includes(id))me.hidden.push(id);save();render()}
 else if(a==='grp'){curGroup=id;delArm=null;render()}
 else if(a==='join'){if(!me.joined.includes(id))me.joined.push(id);curGroup=id;save();render();toast('参加しました')}
-else if(a==='leave'){if(delArm!=='g'+id){delArm='g'+id;render();return}me.joined=me.joined.filter(g=>g!==id);for(const h of Object.values(me.habits))h.groups=(h.groups||[]).filter(g=>g!==id);delArm=null;save();render()}
+else if(a==='leave'){if(delArm!=='g'+id){delArm='g'+id;render();return}try{await db.doc('groups/'+id+'/m/'+myId).delete()}catch(x){}me.joined=me.joined.filter(g=>g!==id);if(me.codes)delete me.codes[id];unsub(id);upd();for(const h of Object.values(me.habits))h.groups=(h.groups||[]).filter(g=>g!==id);delArm=null;save();render()}
 else if(a==='newgroup')openSheet('グループを作る','<form data-form="group"><label>グループ名<input type="text" name="name" maxlength="24" required placeholder="例：朝活なかま"></label><p class="small mute" style="margin:0">作ったあと「友達をさそう」から、招待リンクとグループコードを送れます。</p><button class="btn acc" type="submit">作る</button></form>');
-else if(a==='profile')openSheet('表示名',`<form data-form="nick"><label>みんなに見える名前<input type="text" name="nick" maxlength="16" value="${esc(me.nick||'')}" placeholder="${esc(names[myId]||'例：つきの')}"></label>
+else if(a==='profile'){const av=AVS.includes(me.av)?me.av:'',ac=COLORS.includes(me.avc)?me.avc:avColor(myId||'me');openSheet('プロフィール',`<form data-form="nick" class="hform">
+<div class="pf-top"><span class="mav big" id="pfAv" style="--c:${ac}">${av||esc((me.nick||'わ').slice(0,1))}</span><label class="hf-t"><span class="hf-l">名前</span><input type="text" name="nick" maxlength="16" value="${esc(me.nick||'')}" placeholder="${esc(names[myId]||'例：つきの')}"></label></div>
+<div class="hf-sec"><span class="hf-l">アイコン</span><div class="icons av-pick"><label><input type="radio" name="av" value="" ${av?'':'checked'}><span class="none">頭文字</span></label>${AVS.map(x=>`<label><input type="radio" name="av" value="${x}" ${av===x?'checked':''} aria-label="アイコン ${x}"><span>${x}</span></label>`).join('')}</div></div>
+<div class="hf-sec"><span class="hf-l">アイコンの色</span><div class="colors">${COLORS.map(x=>`<label style="--c:${x}"><input type="radio" name="avc" value="${x}" ${x===ac?'checked':''} aria-label="色 ${x}"><span></span></label>`).join('')}</div></div>
+<label><span class="hf-l">ひとこと</span><input type="text" name="bio" maxlength="40" value="${esc(me.bio||'')}" placeholder="例：資格の勉強をがんばり中"></label>
+<div class="hf-sec"><span class="hf-l">画面の色</span><div class="seg">${[['dark','夜'],['light','昼'],['auto','スマホに合わせる']].map(([v,l])=>`<label><input type="radio" name="ui" value="${v}" ${(me.ui||'dark')===v?'checked':''}><span>${l}</span></label>`).join('')}</div></div>
+<div class="hf-sec"><span class="hf-l">ホームで大きく出す数字</span><div class="seg">${[['streak','連続日数'],['total','通算（積み重ね）']].map(([v,l])=>`<label><input type="radio" name="hero" value="${v}" ${(me.hero||'streak')===v?'checked':''}><span>${l}</span></label>`).join('')}</div></div>
+<details class="opt"><summary>Discord通知の設定</summary>
 <div><b style="font-size:14px">Discord通知</b><p class="small mute" style="margin:4px 0 8px">グループにDiscord通知が設定されているときに使われます。</p>
 <div class="checks"><label><input type="checkbox" name="dDone" ${me.discord?.done===false?'':'checked'}>スタンプを押したら「やったよ」を流す</label><label><input type="checkbox" name="dRemind" ${me.discord?.remind?'checked':''}>夜9時にまだのとき、自分の名前を「まだのもの」に出してOK</label></div>
-<label style="margin-top:10px">DiscordのユーザーID（メンションしてほしい人だけ）<small>Discordの「設定」→「詳細設定」→「開発者モード」をオン → 自分のアイコンを長押し（パソコンは右クリック）→「ユーザーIDをコピー」</small><input type="text" name="dId" inputmode="numeric" maxlength="20" placeholder="例：123456789012345678" value="${esc(me.discord?.id||'')}"></label></div>
-<button class="btn acc" type="submit">保存</button></form>${window.rutiaSignOut?'<div class="row" style="margin-top:20px"><button class="btn line" data-act="logout">ログアウト</button></div>':''}`);
+<label style="margin-top:10px">DiscordのユーザーID（メンションしてほしい人だけ）<small>Discordの「設定」→「詳細設定」→「開発者モード」をオン → 自分のアイコンを長押し（パソコンは右クリック）→「ユーザーIDをコピー」</small><input type="text" name="dId" inputmode="numeric" maxlength="20" placeholder="例：123456789012345678" value="${esc(me.discord?.id||'')}"></label></div></details>
+<div class="row"><button class="b3 ghost" data-act="share" type="button">記録を画像でシェア</button>${window.rutiaSignOut?'<button class="b3 ghost" data-act="logout" type="button">ログアウト</button>':''}</div>
+<div class="hf-go"><button class="b3 hf-sub" type="submit">保存</button></div></form>`)}
 else if(a==='share')openShare(id);
 else if(a==='logout'){window.rutiaSignOut?.()}
 else if(a==='login'){window.rutiaLogin?.()}
 else if(a==='invite')openInvite();
 else if(a==='ginvite')openGInvite();
+else if(a==='dtab'){dTab=el.dataset.t;if(curDetail)detail(curDetail);$('#sheet .panel').scrollTop=0}
+else if(a==='icpick'){const g=$('#hfIcons');if(g){g.hidden=!g.hidden;el.setAttribute('aria-expanded',String(!g.hidden))}}
+else if(a==='sugg'){const t=$('#hfTitle');if(t){t.value=el.dataset.t;const r=document.querySelector(`#hfIcons input[value="${el.dataset.i}"]`);if(r){r.checked=true;$('#hfIc').textContent=el.dataset.i}t.focus()}}
+else if(a==='gpick'){openGPick(curGroup)}
+else if(a==='lmerge'){const L=localData();if(L){mergeLocal(L);toast('引き継ぎました')}closeSheet()}
+else if(a==='ldrop'){if(delArm!=='ld'){delArm='ld';toast('もう一度押すと消します');return}dropLocal();closeSheet();toast('消しました')}
 else if(a==='grename'){const g=groups[curGroup];if(!g||g.by!==myId)return;openSheet('グループ名を変える',`<form data-form="grename"><label>グループ名<input type="text" name="name" maxlength="24" required value="${esc(g.name)}"></label><p class="small mute" style="margin:0">メンバー全員の画面の名前が変わります。招待コードはそのままです。</p><button class="btn acc" type="submit">変更する</button></form>`)}
 else if(a==='gcopy'){const u=invText(id,groups[curGroup]);try{await navigator.clipboard.writeText(u);toast('コピーしました')}catch(x){toast('コピーできませんでした。リンクを長押ししてね')}}
 else if(a==='gshare'){const t=invText(id,groups[curGroup]);if(navigator.share){try{await navigator.share({title:'Rutia',text:t})}catch(x){}}else{try{await navigator.clipboard.writeText(t);toast('コピーしました。LINEやDiscordに貼ってね')}catch(x){toast('リンクを長押ししてコピーしてね')}}}
@@ -2002,7 +2118,7 @@ else if(a==='copytx'){try{await navigator.clipboard.writeText($('#shareTx').valu
 else if(a==='like')toggleLike(el.dataset.to,id);
 else if(a==='comments')comments(el.dataset.to,id);
 else if(a==='member')member(id);
-else if(a==='delc'){try{await db.collection('cheers').doc(id).delete()}catch(x){toast('消せませんでした')}}
+else if(a==='delc'){const c=cheers.find(x=>x.id===id);if(!c)return;try{await cref(c).delete()}catch(x){toast('消せませんでした')}}
 });
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
@@ -2021,11 +2137,12 @@ const tg=fd.get('all')?Object.values(me.habits).filter(x=>!x.grad):[h];tg.forEac
 else if(k==='allow'){const em=String(fd.get('email')||'').trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){toast('メールアドレスを確認してね');return}const ref=db.doc('config/allow');try{const s=await ref.get();const l=s.exists?(s.data().emails||[]):[];if(!l.includes(em))l.push(em);await ref.set({emails:l});toast('招待しました');openInvite()}catch(x){toast('招待できませんでした')}}
 else if(k==='memo'){const h=me.habits[id];if(!h)return;const v=String(fd.get('memo')||'').trim().slice(0,400);h.memos=h.memos||{};if(v)h.memos[today()]=v;else delete h.memos[today()];closeSheet();save();render();toast('メモしました')}
 else if(k==='hook'){const u=String(fd.get('url')||'').trim(),g=groups[curGroup];if(!g)return;if(u&&!okHook(u)){toast('DiscordのウェブフックURLを貼ってね');return}try{await db.doc('groups/'+curGroup).set({name:g.name,by:g.by,at:g.at||Date.now(),webhook:u,...(g.code?{code:g.code}:{})});toast(u?'保存しました':'通知をオフにしました');closeSheet()}catch(x){toast('保存できませんでした')}}
-else if(k==='nick'){me.nick=String(fd.get('nick')||'').trim().slice(0,16);const did=String(fd.get('dId')||'').replace(/\D/g,'');me.discord={done:!!fd.get('dDone'),remind:!!fd.get('dRemind'),id:/^\d{17,20}$/.test(did)?did:''};if(did&&!me.discord.id)toast('DiscordのIDは17〜20けたの数字です');closeSheet();save();render()}
+else if(k==='nick'){me.nick=String(fd.get('nick')||'').trim().slice(0,16);me.av=AVS.includes(String(fd.get('av')))?String(fd.get('av')):'';me.avc=COLORS.includes(String(fd.get('avc')))?String(fd.get('avc')):'';me.bio=String(fd.get('bio')||'').trim().slice(0,40);me.ui=['dark','light','auto'].includes(String(fd.get('ui')))?String(fd.get('ui')):'dark';me.hero=fd.get('hero')==='total'?'total':'streak';const did=String(fd.get('dId')||'').replace(/\D/g,'');me.discord={done:!!fd.get('dDone'),remind:!!fd.get('dRemind'),id:/^\d{17,20}$/.test(did)?did:''};if(did&&!me.discord.id)toast('DiscordのIDは17〜20けたの数字です');closeSheet();save();render()}
 else if(k==='codejoin'){joinByCode(fd.get('code'))}
+else if(k==='gpick'){const sel=new Set(fd.getAll('h').map(String));for(const h of Object.values(me.habits)){const has=(h.groups||[]).includes(id);if(sel.has(h.id)&&!has)h.groups=[...(h.groups||[]),id];else if(!sel.has(h.id)&&has)h.groups=h.groups.filter(x=>x!==id)}closeSheet();save();render();toast(sel.size?`${sel.size}個の習慣を見せています`:'このグループには何も見せていません')}
 else if(k==='grename'){const g=groups[curGroup],name=String(fd.get('name')||'').trim().slice(0,24);if(!g||!name)return;try{await db.doc('groups/'+curGroup).set({name,by:g.by,at:g.at||Date.now(),webhook:g.webhook||'',...(g.code?{code:g.code}:{})});closeSheet();toast('グループ名を変えました')}catch(x){toast('変えられませんでした')}}
-else if(k==='group'){const name=String(fd.get('name')||'').trim().slice(0,24);if(!name)return;let code=mkCode();const used=new Set(Object.values(groups).map(x=>x.code));while(used.has(code))code=mkCode();try{const ref=await db.collection('groups').add({name,by:myId,at:Date.now(),code});me.joined.push(ref.id);curGroup=ref.id;closeSheet();save();render();toast('グループを作りました')}catch(x){toast('作れませんでした。編集できる権限が必要です')}}
-else if(k==='comment'){const text=String(fd.get('text')||'').trim().slice(0,200);if(!text)return;try{await db.collection('cheers').add({k:'c',to:f.dataset.to,hid:id,from:myId,text,at:Date.now()});f.reset()}catch(x){toast('送れませんでした')}}
+else if(k==='group'){const name=String(fd.get('name')||'').trim().slice(0,24);if(!name)return;let code=mkCode();const used=new Set(Object.values(groups).map(x=>x.code));while(used.has(code))code=mkCode();try{const ref=await db.collection('groups').add({name,by:myId,at:Date.now(),code});await db.doc('codes/'+code).set({gid:ref.id,by:myId});me.codes=me.codes||{};me.codes[ref.id]=code;await db.doc('groups/'+ref.id+'/m/'+myId).set(pubFor(ref.id));me.joined.push(ref.id);syncSubs();curGroup=ref.id;closeSheet();save();render();toast('グループを作りました');setTimeout(()=>openGPick(ref.id),400)}catch(x){toast('作れませんでした。編集できる権限が必要です')}}
+else if(k==='comment'){const text=String(fd.get('text')||'').trim().slice(0,200);if(!text)return;const cg=common(f.dataset.to);if(!cg){toast('同じグループの人にだけ送れます');return}try{await db.collection('groups/'+cg+'/cheers').add({k:'c',to:f.dataset.to,hid:id,from:myId,text,at:Date.now()});f.reset()}catch(x){toast('送れませんでした')}}
 });
 
 let dlP=null,shareEdited=false,drawSeq=0;
@@ -2085,26 +2202,37 @@ y+=rowH+gap}
 x.fillStyle='#d9cdf5';x.font=`700 26px ${F}`;x.textAlign='right';x.fillText('#Rutia',W-60,H-38);x.textAlign='left'}
 
 function note(t){$('#note').textContent=t}
-function fixMe(){me.habits=me.habits&&typeof me.habits==='object'?me.habits:{};for(const h of Object.values(me.habits)){h.days=h.days||{};h.memos=h.memos||{};h.groups=h.groups||[];h.free=h.free||{};h.freeW=h.freeW||{};h.goal=+h.goal||0;if(!Array.isArray(h.breaks))h.breaks=[]}me.tickets=Math.min(3,+me.tickets||0);me.ticketSpent=+me.ticketSpent||0;if(!Array.isArray(me.redeemed))me.redeemed=[];if(typeof me.helpWeek!=='string')me.helpWeek='';if(!me.asks||typeof me.asks!=='object')me.asks={};if(!me.colors||typeof me.colors!=='object')me.colors={};if(!Array.isArray(me.themes))me.themes=[];me.equip=obj(me.equip);if(!WALLP.some(([v])=>v===me.wallp))me.wallp='plain';if(!FLOORP.some(([v])=>v===me.floorp))me.floorp='plain';if(!THEMES.some(t=>t.id===me.theme))me.theme='moon';if(!['streak','ver','months'].includes(me.main))me.main='total';['joined','owned','hidden'].forEach(k=>{if(!Array.isArray(me[k]))me[k]=[]});me.claimed=me.claimed||{}}
+function fixMe(){me.habits=me.habits&&typeof me.habits==='object'?me.habits:{};for(const h of Object.values(me.habits)){h.days=h.days||{};h.memos=h.memos||{};h.groups=h.groups||[];h.free=h.free||{};h.freeW=h.freeW||{};h.goal=+h.goal||0;if(!Array.isArray(h.breaks))h.breaks=[]}me.tickets=Math.min(3,+me.tickets||0);me.ticketSpent=+me.ticketSpent||0;if(!Array.isArray(me.redeemed))me.redeemed=[];if(typeof me.helpWeek!=='string')me.helpWeek='';if(!me.asks||typeof me.asks!=='object')me.asks={};if(!me.colors||typeof me.colors!=='object')me.colors={};if(!Array.isArray(me.themes))me.themes=[];me.equip=obj(me.equip);if(!WALLP.some(([v])=>v===me.wallp))me.wallp='plain';if(!FLOORP.some(([v])=>v===me.floorp))me.floorp='plain';if(!THEMES.some(t=>t.id===me.theme))me.theme='moon';if(!['streak','ver','months'].includes(me.main))me.main='total';['joined','owned','hidden'].forEach(k=>{if(!Array.isArray(me[k]))me[k]=[]});me.claimed=me.claimed||{};me.codes=me.codes&&typeof me.codes==='object'?me.codes:{}}
+function localData(){try{const t=localStorage.getItem('tsuzuki');const L=t?JSON.parse(t):null;return L&&L.habits&&Object.keys(L.habits).length?L:null}catch(x){return null}}
+function dropLocal(){try{localStorage.removeItem('tsuzuki')}catch(x){}}
+function mergeLocal(L){for(const [k,h] of Object.entries(L.habits||{})){let id=k;if(me.habits[id])id='h'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);me.habits[id]={...h,id,groups:[]}}
+me.claimed={...(L.claimed||{}),...me.claimed};me.owned=[...new Set([...(me.owned||[]),...(L.owned||[])])];me.themes=[...new Set([...(me.themes||[]),...(L.themes||[])])];
+if(!me.nick&&L.nick)me.nick=L.nick;fixMe();dropLocal();save();render()}
+function checkLocal(){const L=localData();if(!L)return;const n=Object.keys(L.habits).length;
+if(!Object.keys(me.habits).length){mergeLocal(L);for(const k of ['theme','wallp','floorp','equip','colors','main'])if(L[k]!==undefined)me[k]=L[k];fixMe();save();render();toast('ログインする前の記録を引き継ぎました');return}
+openSheet('ログイン前の記録',`<p>この端末に、ログインせずに使っていたときの記録（習慣${n}個）が残っています。</p><p class="small mute">引き継ぐと、いまのアカウントの習慣に追加されます（同じものが2つになったら、片方を消してね）。</p><div class="row"><button class="btn acc" data-act="lmerge">引き継ぐ</button><button class="btn line" data-act="ldrop">消す</button></div>`)}
 function goLocal(msg){local=true;try{const s=localStorage.getItem('tsuzuki');if(s)me={...me,...JSON.parse(s)}}catch(x){}fixMe();note(msg);render()}
 const onErr=e=>{console.error(e);note('データの読み込みに失敗しました。少し待ってから開き直してね。')};
 async function init(){render();let done=false;const t=setTimeout(()=>{if(!done)note('データにつながるまで時間がかかっています…')},10000);
 try{if(window.claude?.use){dlP=claude.use('downloads');db=await claude.use('db');user=await claude.use('user')}}catch(x){}
 if(db&&user){try{myId=await user.id()}catch(x){}}
-if(!db||!myId){done=true;clearTimeout(t);goLocal('いまはこの端末だけに保存しています（ログインすると友達と共有できます）');return}
-privRef=db.doc('data/users/'+myId+'/me');pubRef=db.doc('members/'+myId);
+if(!db||!myId){done=true;clearTimeout(t);goLocal('この端末だけに保存中・ログインで友達と共有');return}
+privRef=db.doc('data/users/'+myId+'/me');
 try{const s=await privRef.get();if(s.exists)me={...me,...JSON.parse(JSON.stringify(s.data()))}}catch(x){done=true;clearTimeout(t);goLocal('保存先につながらないので、この端末だけに保存しています');return}
 fixMe();if(!me.nick&&typeof user.defaultName==='string')me.nick=user.defaultName.slice(0,16);try{isOwn=!!(await user.isOwner?.())}catch(x){}done=true;clearTimeout(t);note('');render();if(Object.keys(me.habits).length||me.joined.length)save();
 let lastDay=today();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today()!==lastDay){lastDay=today();render()}});
-db.collection('members').onSnapshot(s=>{const o={};s.docs.forEach(d=>{if(d.exists)o[d.id]=d.data()});members=o;loadNames();render()},onErr);
-db.collection('groups').onSnapshot(s=>{const o={};s.docs.forEach(d=>{const v=d.data();if(v&&typeof v.name==='string')o[d.id]={...v,id:d.id}});groups=o;gLoaded=true;render();pendingJoin()},onErr);
-if(isOwn)db.collection('requests').onSnapshot(s=>{const n=s.docs.filter(d=>d.exists).map(d=>({...d.data(),id:d.id}));if(n.length>reqs.length&&gLoaded)toast('Rutiaを使いたい人からおねがいが届きました');reqs=n;render()},()=>{});
-db.collection('cheers').orderBy('at','desc').limit(500).onSnapshot(s=>{cheers=s.docs.map(d=>({...d.data(),id:d.id})).filter(c=>typeof c.to==='string'&&typeof c.from==='string');loadNames();redeem();render()},onErr);
+syncSubs();pendingJoin();checkLocal();
 loadNames()}
 window.rutiaInit=init;
 }
 </script>
-<div class="gate" id="gate"><div class="gbox"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#7c5cff"/><path d="M19 7a9 9 0 1 0 6.5 13.5A7.5 7.5 0 0 1 19 7z" fill="#ffc83d"/></svg><h1>Rutia</h1><p class="gsub">毎日のつづきを、友達と。</p><button class="b3" id="gLogin" disabled>Googleでログイン</button><button class="b3" id="gReq" hidden>使わせてほしいとおねがいする</button><button class="b3 ghost" id="gLocal">ログインせずに試す</button><button class="b3 ghost" id="gOut" hidden>ログアウト</button><p class="gmsg" id="gMsg">読み込み中…</p></div></div>
+<div class="gate" id="gate"><div class="gbox">
+<p class="glogo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M19 7a9 9 0 1 0 6.5 13.5A7.5 7.5 0 0 1 19 7z" fill="#ffc83d"/></svg>Rutia</p>
+<div class="obs" id="obs" aria-label="Rutiaのつかいかた">
+<section class="ob"><div class="obv ob1" aria-hidden="true"><span>🔤</span><span>💪</span><span class="on">✏️</span><span>📚</span></div><h2>続けたいことを、1つだけ。</h2><p>英単語、筋トレ、日記。<br>小さなことでだいじょうぶ。</p></section>
+<section class="ob"><div class="obv ob2" aria-hidden="true"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="t"></i></div><h2>やったら、まるを押すだけ。</h2><p>1日1回、1タップ。<br>押すたびに今日の月が満ちていきます。</p></section>
+<section class="ob"><div class="obv ob3" aria-hidden="true"><div class="win"><svg viewBox="0 0 32 32"><path d="M19 7a9 9 0 1 0 6.5 13.5A7.5 7.5 0 0 1 19 7z" fill="#ffc83d"/></svg></div><span class="f1">🛏️</span><span class="f2">🪴</span><span class="f3">🐈</span></div><h2>続いた日々が、部屋になる。</h2><p>コインで部屋をかざろう。<br>友達とグループで、今日のみんなも見えます。</p></section>
+</div><div class="obdots" id="obdots"><i class="on"></i><i></i><i></i></div><button class="b3" id="gLogin" disabled>Googleではじめる（無料）</button><button class="b3 ghost" id="gLocal">ログインせずに試す</button><button class="b3 ghost" id="gOut" hidden>ログアウト</button><p class="gmsg" id="gMsg">読み込み中…</p></div></div>
 <script type="module">
 /* ▼ Firebaseの画面でコピーした firebaseConfig の中身に置きかえてください ▼ */
 const firebaseConfig = {
@@ -2131,6 +2259,8 @@ const DL={save:async({filename,data})=>{const blob=data instanceof Blob?data:new
  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return{status:'saved'}}catch(e){if(e&&e.name==='AbortError')throw{code:'declined'}}}
  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return{status:'saved'}}};
 bLocal.onclick=startLocal;
+{const ob=$('obs'),dots=[...document.querySelectorAll('#obdots i')];if(ob)ob.addEventListener('scroll',()=>{const i=Math.round(ob.scrollLeft/ob.clientWidth);dots.forEach((d,k)=>d.classList.toggle('on',k===i))},{passive:true});
+ let at=0;const auto=setInterval(()=>{if(!ob||gate.hidden){clearInterval(auto);return}at=(at+1)%3;ob.scrollTo({left:at*ob.clientWidth,behavior:'smooth'})},4200);ob?.addEventListener('pointerdown',()=>clearInterval(auto),{once:true})}
 let wantLocal=false;try{wantLocal=localStorage.getItem('rutia_local')==='1'}catch(e){}
 if(!firebaseConfig.apiKey){msg.textContent='Firebaseの設定がまだ入っていません。この端末だけで試せます。';window.claude={use:async n=>n==='downloads'?DL:null};if(wantLocal)startLocal()}
 else{(async()=>{
@@ -2150,14 +2280,6 @@ else{(async()=>{
  A.onAuthStateChanged(auth,async u=>{
   if(!u){bIn.disabled=false;bOut.hidden=true;msg.textContent='';if(wantLocal)startLocal();return}
   msg.textContent='確認中…';bIn.hidden=true;
-  try{await F.getDoc(F.doc(fs,'members',u.uid))}catch(e){if(e.code==='permission-denied'){bOut.hidden=false;bLocal.hidden=true;const bReq=$('gReq'),rref=F.doc(fs,'requests',u.uid);
-   const waiting=()=>{bReq.hidden=true;msg.textContent='おねがいを送りました。管理者が許可すると、この画面が自動で開きます（閉じても大丈夫）。';let seen=false;F.onSnapshot(rref,s=>{if(s.exists()){seen=true}else if(seen){location.reload()}},()=>{})};
-   let has=false;try{has=(await F.getDoc(rref)).exists()}catch(x){}
-   if(has){waiting();return}
-   msg.textContent=(u.email||'このアカウント')+' はまだRutiaに登録されていません。下のボタンで、管理者に「使わせてほしい」とおねがいできます。';bReq.hidden=false;
-   bReq.onclick=async()=>{bReq.disabled=true;let code='';try{code=localStorage.getItem('rutia_join')||''}catch(x){}
-    try{await F.setDoc(rref,{email:u.email||'',name:(u.displayName||'').slice(0,40),at:Date.now(),code:code.slice(0,6)});waiting()}catch(x){bReq.disabled=false;msg.textContent='送れませんでした。少し待ってからもう一度押してね。'}};return}
-  msg.textContent='つながりませんでした。少し待ってから開き直してね。';return}
   const email=(u.email||'').toLowerCase();
   const USER={id:async()=>u.uid,profiles:async ids=>Object.fromEntries(ids.map(i=>[i,{name:''}])),isOwner:async()=>email===OWNER_EMAIL.toLowerCase(),defaultName:(u.displayName||'').split(' ')[0]};
   try{localStorage.removeItem('rutia_local')}catch(e){}
