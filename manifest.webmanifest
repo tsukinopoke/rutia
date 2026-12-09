@@ -1,0 +1,16 @@
+{
+  "name": "Rutia ルーティア",
+  "short_name": "Rutia",
+  "description": "毎日のつづきを、友達と。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#4a32b6",
+  "theme_color": "#7c5cff",
+  "lang": "ja",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
