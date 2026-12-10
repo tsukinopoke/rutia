@@ -253,6 +253,8 @@ h3.coll{display:flex;align-items:center;gap:8px;margin:18px 0 10px;font-size:16p
 .dbody{display:grid;gap:16px}.dsec{display:grid;gap:4px}
 .dhero{text-align:center;display:grid;justify-items:center;gap:4px}.hc-i.big{width:64px;height:64px;font-size:34px;border-radius:20px}.dnum{display:flex;align-items:baseline;gap:6px}.dnum b{font-size:52px;line-height:1;font-weight:900}.dnum span{font-weight:800;color:var(--sub)}.dsub{margin:0;color:var(--sub);font-weight:700;font-size:13px}
 .dstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.dstats div{background:var(--panel);border-radius:16px;padding:10px 6px;text-align:center;display:grid}.dstats b{font-size:22px;font-weight:900;line-height:1.2}.dstats small{font-size:11px;color:var(--sub);font-weight:800}
+.invb{width:100%;min-height:48px;border-radius:16px;background:#ffc83d;color:#3b2a00;font-weight:900;margin:4px 0 6px}
+.fcbox{display:flex;align-items:center;gap:10px;background:var(--panel);border-radius:16px;padding:10px 14px}.fcbox b{flex:1;font-size:22px;letter-spacing:.14em;font-weight:900}
 .hform{display:grid;gap:18px}.icons[hidden]{display:none}.hf-l{display:block;font-size:14px;font-weight:900;margin:0 2px 8px}.hf-s{font-size:12px;color:var(--sub);font-weight:700}
 .hf-top{display:flex;gap:12px;align-items:flex-end}.hf-t{flex:1;margin:0}.hf-t input{font-size:18px;min-height:54px;font-weight:800}
 .hf-ic{flex:none;width:64px;height:76px;border-radius:18px;border:2px dashed var(--line);background:var(--card);display:grid;place-items:center;align-content:center;gap:2px}.hf-ic span{font-size:28px;line-height:1;color:var(--sub)}.hf-ic small{font-size:11px;font-weight:800;color:var(--sub)}.hf-ic[aria-expanded=true]{border-style:solid;border-color:var(--acc)}
@@ -1700,6 +1702,16 @@ let saving=false,dirty=false,timer=null;
 function pubFor(gid){const P=pub(),habits={};for(const [k,h] of Object.entries(P.habits))if((h.groups||[]).includes(gid))habits[k]={...h,groups:[gid]};return{...P,habits,joined:[gid],code:(me.codes||{})[gid]||''}}
 let subs={},gstore={},retry={};
 function rebuild(){const M={},C=new Map(),G={};for(const [gid,st] of Object.entries(gstore)){if(st.g)G[gid]={...st.g,id:gid};for(const [uid,d] of Object.entries(st.m||{})){const p=M[uid];M[uid]=p?{...p,...d,habits:{...(p.habits||{}),...(d.habits||{})},joined:[...new Set([...(p.joined||[]),gid])]}:{...d,joined:[gid]}}for(const c of st.c||[])if(!C.has(c.id))C.set(c.id,c)}members=M;groups=G;cheers=[...C.values()].sort((a,b)=>(b.at||0)-(a.at||0))}
+let invs=[];const FCH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+async function ensureFc(){if(local||!db||!myId)return;if(typeof me.fc==='string'&&me.fc.length===8){try{const x=await db.doc('fc/'+me.fc).get();if(x.exists&&x.data().uid===myId)return}catch(e){return}}
+for(let t=0;t<5;t++){const c=Array.from({length:8},()=>FCH[Math.floor(Math.random()*FCH.length)]).join('');try{const r=db.doc('fc/'+c);if((await r.get()).exists)continue;await r.set({uid:myId});me.fc=c;save();render();return}catch(e){}}}
+function listenInv(){if(local||!db||!myId)return;db.collection('invites/'+myId+'/i').onSnapshot(x=>{const n=x.docs.filter(d=>d.exists).map(d=>({...d.data(),id:d.id})).filter(v=>!me.joined.includes(v.id));if(n.length>invs.length)toast('グループへの招待が届きました');invs=n;render()},()=>{})}
+function invCard(){if(!invs.length)return'';return `<section class="reqcard"><h2>グループへの招待（${invs.length}件）</h2>${invs.map(v=>`<div class="req"><span><b>${esc(v.fname||'友達')}</b>さんから<br>「${esc(v.gname||'グループ')}」</span><button class="btn acc b3 sm" data-act="invok" data-id="${esc(v.id)}">参加する</button><button class="btn line b3 sm" data-act="invno" data-id="${esc(v.id)}">ことわる</button></div>`).join('')}</section>`}
+async function sendInvite(raw){const c=String(raw||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==8){toast('フレンドコードは8文字です');return}
+if(c===me.fc){toast('それは自分のフレンドコードです');return}const g=groups[curGroup];if(!g)return;const code=await gCode(curGroup);if(!code){toast('このグループの招待コードがまだありません。作った人に開いてもらってね');return}
+let uid='';try{const x=await db.doc('fc/'+c).get();uid=x.exists?String(x.data().uid||''):''}catch(e){}if(!uid){toast('そのフレンドコードの人が見つかりませんでした');return}
+if((members[uid]?.joined||[]).includes(curGroup)){toast('その人はもうこのグループにいます');return}
+try{await db.doc('invites/'+uid+'/i/'+curGroup).set({gname:g.name,code,from:myId,fname:nameOf(myId).slice(0,16),at:Date.now()});toast('招待を送りました！');closeSheet()}catch(e){toast('送れませんでした')}}
 const codeOk={};async function ensureCode(gid,g){if(!g||g.by!==myId||codeOk[gid])return;codeOk[gid]=1;try{if(typeof g.code==='string'&&g.code.length===6){const r=db.doc('codes/'+g.code);const x=await r.get();if(!x.exists)await r.set({gid,by:myId})}else{await gCode(gid)}}catch(e){codeOk[gid]=0}}
 let rbT=null;function upd(){clearTimeout(rbT);rbT=setTimeout(()=>{rebuild();loadNames();redeem();render()},60)}
 function unsub(gid){(subs[gid]||[]).forEach(f=>{try{f()}catch(x){}});delete subs[gid];delete gstore[gid]}
@@ -1785,7 +1797,7 @@ const isAct=h=>dayNo(h)>=1&&!ended(h)&&!inBreak(h,t)&&(!isW(h)||wkCount(h,wkStar
 const todo=hs.filter(h=>!h.days[t]&&isAct(h)),done=hs.filter(h=>h.days[t]),rest=hs.filter(h=>!h.days[t]&&!isAct(h));
 const n=todo.length+done.length,p=n?done.length/n:0,ds=dayStreak(),tot=all.reduce((a,h)=>a+total(h),0),useT=me.hero==='total';
 const msg=!hs.length?'まずは、続けたいことを1つ':!n?'今日はお休みの日':!todo.length?'今日の月が満ちた！':done.length?`あと${todo.length}つで満月`:'押すたびに、月が満ちていく';
-return `<section class="nh ${n&&!todo.length?'full':''}"><div class="nh-moon">${moonSvg(hs.length?(n?p:1):0)}</div>
+return `${invs.length?`<button class="invb" data-act="tabgo" data-t="groups">✉️ グループへの招待が${invs.length}件届いています</button>`:''}<section class="nh ${n&&!todo.length?'full':''}"><div class="nh-moon">${moonSvg(hs.length?(n?p:1):0)}</div>
 <div class="nh-n">${hs.length?`<b>${useT?tot:ds}</b><span>${useT?'回 積み重ね':'日 連続'}</span>`:'<span class="nh-hi">ようこそ</span>'}</div><p class="nh-m">${msg}</p>${hs.length?chain():''}</section>
 ${hs.length?`<div class="hcl ${all.every(h=>!Object.keys(h.days).length)?'hint':''}">${[...todo,...done].map(h=>hcard(h)).join('')}${rest.map(h=>hcard(h,1)).join('')}</div>`:`<div class="first"><p>英単語、筋トレ、日記…<br>小さなことでだいじょうぶ。</p></div>`}
 <button class="addc ${hs.length?'':'big'}" data-act="new"><span>＋</span>${hs.length?'続けたいことを追加':'続けたいことを登録する'}</button>
@@ -1805,6 +1817,8 @@ async function gCode(gid){const g=groups[gid]||gstore[gid]?.g;if(!g)return'';if(
 async function openGInvite(){const g=groups[curGroup];if(!g)return;const c=await gCode(curGroup);
 if(!c){openSheet('友達をさそう',`<p>このグループの招待コードは、グループを作った人（${esc(nameOf(g.by))}）がこの画面を開くと作られます。作った人に聞いてみてね。</p>`);return}
 const u=invUrl(c);openSheet('友達をさそう',`<p class="small mute" style="margin:0 0 8px">コードとリンクをまとめて送れます。開いた人は「${esc(g.name)}」に入れます。</p>
+<form data-form="fcinv" class="fcinv"><label><span class="hf-l">友達のフレンドコードで招待する</span><div class="row"><input type="text" name="fc" maxlength="10" autocomplete="off" autocapitalize="characters" placeholder="例：K7P2QXAB" style="text-transform:uppercase;letter-spacing:.1em;flex:1" required><button class="b3" type="submit" style="width:auto;padding:0 18px">招待</button></div></label></form>
+<p class="hf-s" style="margin:14px 2px 4px">または、このコードかリンクを送る</p>
 <div class="codebox" aria-label="グループコード">${esc(c)}</div>
 <div class="row"><button class="btn acc" data-act="gshare" data-id="${esc(c)}">コードとリンクを送る</button><button class="btn line" data-act="gcopy" data-id="${esc(c)}">コピー</button></div>
 <details class="opt" open><summary>その場でQRコードを読み取ってもらう</summary>${qrSvg(u)}<p class="small mute" style="margin:0;text-align:center">スマホのカメラで読み取ると、招待リンクが開きます</p></details>
@@ -1833,7 +1847,7 @@ ${x.hs.map(([hid,h])=>{const on=(h.recent||[]).includes(today()),S=liveStreak(h)
 return `<div class="gh ${on?'on':''}" style="--c:${col(h.color)}"><span class="hck sm">${on?CHK2:''}</span><span class="ghx"><b>${ico(h)}${esc(h.title)}</b><small>${on?'今日やった！':'まだ'} · ${S}${u}連続</small></span>${x.id===myId?`<span class="gl">${HEART}${likes.length}</span>`:`<button class="like gl ${liked?'on':''}" data-act="like" data-to="${esc(x.id)}" data-id="${esc(hid)}" aria-pressed="${liked}" aria-label="${esc(h.title)}にいいね">${HEART}${likes.length}</button>`}</div>`}).join('')}</article>`}).join('')}</div>
 <p class="small mute" style="margin:10px 4px 0">名前をタップすると、その人の部屋・1週間の記録・コメントが見られます。</p>
 <div class="row" style="margin-top:14px"><button class="btn acc" data-act="gpick">見せる習慣を選ぶ</button><button class="btn acc" data-act="ginvite">友達をさそう</button><button class="btn line" data-act="leave" data-id="${esc(curGroup)}">${delArm==='g'+curGroup?'本当に抜ける？':'このグループを抜ける'}</button>${groups[curGroup]?.by===myId?`<button class="btn line" data-act="grename">グループ名を変える</button><button class="btn line" data-act="hook">Discord通知の設定${okHook(groups[curGroup]?.webhook)?'（設定ずみ）':''}</button>`:''}</div>`}
-return `<section class="head"><h1>グループ</h1><div class="row"><button class="ghost" data-act="profile">表示名：${esc(nameOf(myId))}</button></div></section>${askList()}${openAsks().length?'<h2>メンバー</h2>':''}
+return `<section class="head"><h1>グループ</h1><div class="row"><button class="ghost" data-act="profile">表示名：${esc(nameOf(myId))}</button></div></section>${invCard()}${askList()}${openAsks().length?'<h2>メンバー</h2>':''}
 ${mine.length?`<div class="chips">${mine.map(g=>`<button class="chip ${g===curGroup?'on':''}" data-act="grp" data-id="${esc(g)}">${esc(groups[g].name)}</button>`).join('')}</div>${body}`:'<div class="empty">まだグループに入っていません。グループを作るか、友達にもらった招待リンク・グループコードで参加しよう。<br>自分の習慣は「共有するグループ」を選んだものだけ見えます。</div>'}
 <div class="row" style="margin-top:14px"><button class="add" data-act="newgroup" style="flex:1;margin:0">＋ グループを作る</button><button class="add" data-act="codejoin" style="flex:1;margin:0">コードで参加</button></div>`}
 
@@ -2069,6 +2083,7 @@ else if(a==='profile'){const av=AVS.includes(me.av)?me.av:'',ac=COLORS.includes(
 <div class="pf-top"><span class="mav big" id="pfAv" style="--c:${ac}">${av||esc((me.nick||'わ').slice(0,1))}</span><label class="hf-t"><span class="hf-l">名前</span><input type="text" name="nick" maxlength="16" value="${esc(me.nick||'')}" placeholder="${esc(names[myId]||'例：つきの')}"></label></div>
 <div class="hf-sec"><span class="hf-l">アイコン</span><div class="icons av-pick"><label><input type="radio" name="av" value="" ${av?'':'checked'}><span class="none">頭文字</span></label>${AVS.map(x=>`<label><input type="radio" name="av" value="${x}" ${av===x?'checked':''} aria-label="アイコン ${x}"><span>${x}</span></label>`).join('')}</div></div>
 <div class="hf-sec"><span class="hf-l">アイコンの色</span><div class="colors">${COLORS.map(x=>`<label style="--c:${x}"><input type="radio" name="avc" value="${x}" ${x===ac?'checked':''} aria-label="色 ${x}"><span></span></label>`).join('')}</div></div>
+${me.fc&&!local?`<div class="hf-sec"><span class="hf-l">わたしのフレンドコード</span><div class="fcbox"><b>${esc(me.fc)}</b><button class="btn line b3 sm" type="button" data-act="fccopy">コピー</button></div><p class="hf-s" style="margin:6px 2px 0">友達に教えると、友達のほうからグループに招待してもらえます</p></div>`:''}
 <label><span class="hf-l">ひとこと</span><input type="text" name="bio" maxlength="40" value="${esc(me.bio||'')}" placeholder="例：資格の勉強をがんばり中"></label>
 <div class="hf-sec"><span class="hf-l">画面の色</span><div class="seg">${[['dark','夜'],['light','昼'],['auto','スマホに合わせる']].map(([v,l])=>`<label><input type="radio" name="ui" value="${v}" ${(me.ui||'dark')===v?'checked':''}><span>${l}</span></label>`).join('')}</div></div>
 <div class="hf-sec"><span class="hf-l">ホームで大きく出す数字</span><div class="seg">${[['streak','連続日数'],['total','通算（積み重ね）']].map(([v,l])=>`<label><input type="radio" name="hero" value="${v}" ${(me.hero||'streak')===v?'checked':''}><span>${l}</span></label>`).join('')}</div></div>
@@ -2083,6 +2098,10 @@ else if(a==='logout'){window.rutiaSignOut?.()}
 else if(a==='login'){window.rutiaLogin?.()}
 else if(a==='invite')openInvite();
 else if(a==='ginvite')openGInvite();
+else if(a==='tabgo'){tab=el.dataset.t;render();scrollTo(0,0)}
+else if(a==='invok'){const v=invs.find(x=>x.id===id);if(!v)return;const ok=await joinByCode(v.code);try{await db.doc('invites/'+myId+'/i/'+id).delete()}catch(x){}if(ok)invs=invs.filter(x=>x.id!==id)}
+else if(a==='invno'){try{await db.doc('invites/'+myId+'/i/'+id).delete();toast('ことわりました')}catch(x){}}
+else if(a==='fccopy'){try{await navigator.clipboard.writeText(me.fc);toast('フレンドコードをコピーしました')}catch(x){toast('長押ししてコピーしてね')}}
 else if(a==='dtab'){dTab=el.dataset.t;if(curDetail)detail(curDetail);$('#sheet .panel').scrollTop=0}
 else if(a==='icpick'){const g=$('#hfIcons');if(g){g.hidden=!g.hidden;el.setAttribute('aria-expanded',String(!g.hidden))}}
 else if(a==='sugg'){const t=$('#hfTitle');if(t){t.value=el.dataset.t;const r=document.querySelector(`#hfIcons input[value="${el.dataset.i}"]`);if(r){r.checked=true;$('#hfIc').textContent=el.dataset.i}t.focus()}}
@@ -2140,6 +2159,7 @@ else if(k==='memo'){const h=me.habits[id];if(!h)return;const v=String(fd.get('me
 else if(k==='hook'){const u=String(fd.get('url')||'').trim(),g=groups[curGroup];if(!g)return;if(u&&!okHook(u)){toast('DiscordのウェブフックURLを貼ってね');return}try{await db.doc('groups/'+curGroup).set({name:g.name,by:g.by,at:g.at||Date.now(),webhook:u,...(g.code?{code:g.code}:{})});toast(u?'保存しました':'通知をオフにしました');closeSheet()}catch(x){toast('保存できませんでした')}}
 else if(k==='nick'){me.nick=String(fd.get('nick')||'').trim().slice(0,16);me.av=AVS.includes(String(fd.get('av')))?String(fd.get('av')):'';me.avc=COLORS.includes(String(fd.get('avc')))?String(fd.get('avc')):'';me.bio=String(fd.get('bio')||'').trim().slice(0,40);me.ui=['dark','light','auto'].includes(String(fd.get('ui')))?String(fd.get('ui')):'dark';me.hero=fd.get('hero')==='total'?'total':'streak';const did=String(fd.get('dId')||'').replace(/\D/g,'');me.discord={done:!!fd.get('dDone'),remind:!!fd.get('dRemind'),id:/^\d{17,20}$/.test(did)?did:''};if(did&&!me.discord.id)toast('DiscordのIDは17〜20けたの数字です');closeSheet();save();render()}
 else if(k==='codejoin'){joinByCode(fd.get('code'))}
+else if(k==='fcinv'){sendInvite(fd.get('fc'))}
 else if(k==='gpick'){const sel=new Set(fd.getAll('h').map(String));for(const h of Object.values(me.habits)){const has=(h.groups||[]).includes(id);if(sel.has(h.id)&&!has)h.groups=[...(h.groups||[]),id];else if(!sel.has(h.id)&&has)h.groups=h.groups.filter(x=>x!==id)}closeSheet();save();render();toast(sel.size?`${sel.size}個の習慣を見せています`:'このグループには何も見せていません')}
 else if(k==='grename'){const g=groups[curGroup],name=String(fd.get('name')||'').trim().slice(0,24);if(!g||!name)return;try{await db.doc('groups/'+curGroup).set({name,by:g.by,at:g.at||Date.now(),webhook:g.webhook||'',...(g.code?{code:g.code}:{})});closeSheet();toast('グループ名を変えました')}catch(x){toast('変えられませんでした')}}
 else if(k==='group'){const name=String(fd.get('name')||'').trim().slice(0,24);if(!name)return;let code=mkCode();const used=new Set(Object.values(groups).map(x=>x.code));while(used.has(code))code=mkCode();try{const ref=await db.collection('groups').add({name,by:myId,at:Date.now(),code});await db.doc('codes/'+code).set({gid:ref.id,by:myId});me.codes=me.codes||{};me.codes[ref.id]=code;await db.doc('groups/'+ref.id+'/m/'+myId).set(pubFor(ref.id));me.joined.push(ref.id);syncSubs();curGroup=ref.id;closeSheet();save();render();toast('グループを作りました');setTimeout(()=>openGPick(ref.id),400)}catch(x){toast('作れませんでした。編集できる権限が必要です')}}
@@ -2222,7 +2242,7 @@ privRef=db.doc('data/users/'+myId+'/me');
 try{const s=await privRef.get();if(s.exists)me={...me,...JSON.parse(JSON.stringify(s.data()))}}catch(x){done=true;clearTimeout(t);goLocal('保存先につながらないので、この端末だけに保存しています');return}
 fixMe();if(!me.nick&&typeof user.defaultName==='string')me.nick=user.defaultName.slice(0,16);try{isOwn=!!(await user.isOwner?.())}catch(x){}done=true;clearTimeout(t);note('');render();if(Object.keys(me.habits).length||me.joined.length)save();
 let lastDay=today();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today()!==lastDay){lastDay=today();render()}});
-syncSubs();pendingJoin();checkLocal();
+syncSubs();pendingJoin();checkLocal();ensureFc();listenInv();
 loadNames()}
 window.rutiaInit=init;
 }
