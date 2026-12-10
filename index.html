@@ -201,7 +201,7 @@ h3.coll{display:flex;align-items:center;gap:8px;margin:18px 0 10px;font-size:16p
 @keyframes obt{0%,40%{background:transparent;box-shadow:none}55%,100%{background:#ffc83d;box-shadow:0 0 18px #ffc83d;border-color:#ffc83d}}
 .ob3 .win{width:84px;height:70px;border-radius:12px;background:#1a1440;border:4px solid #fff3;display:grid;place-items:center;position:absolute;top:22px}.ob3 .win svg{width:34px!important;height:34px!important}.ob3 span{position:absolute;bottom:16px;font-size:32px}.ob3 .f1{left:24px}.ob3 .f2{right:22px}.ob3 .f3{left:50%;transform:translateX(-50%);bottom:12px;font-size:26px}
 .obdots{display:flex;gap:6px;margin:2px 0 6px}.obdots i{width:7px;height:7px;border-radius:4px;background:#fff5;transition:width .2s}.obdots i.on{width:20px;background:#fff}
-.gbox .b3{width:100%}
+.gbox .b3{width:100%}.inapp{display:grid;gap:6px;background:#ffc83d;color:#3b2a00;border-radius:18px;padding:12px 14px;text-align:left;font-size:13px;font-weight:700}.inapp b{font-size:14px}.inapp .b3{background:#3b2a00!important;color:#fff!important;box-shadow:none!important;min-height:42px;font-size:14px}
 .gbox svg{width:84px;height:84px}.gbox h1{color:#fff;font-size:44px}.gsub{margin:0 0 10px;font-weight:800;color:#e2d9ff}
 /**/.gbox #gLogin{background:#fff;color:#5a3fd8;box-shadow:0 4px 0 #c9bcff}.gbox #gLogin:disabled{opacity:.7}.gbox .b3.ghost{background:transparent;color:#fff;border:2px solid rgb(255 255 255 / .5);box-shadow:none}.gbox .b3[hidden]{display:none}.gbox #gReq{background:#ffc83d;color:#3b2a00;box-shadow:0 4px 0 #c99a1a}.gmsg{min-height:1.5em;font-size:14px;font-weight:700;color:#fff;margin:4px 0 0}
 .hero.mini{padding:16px 18px 16px;margin:4px 0 8px}.hero.mini h1{font-size:24px;margin:2px 72px 12px 0}.hero.mini .hmoon{width:48px;height:48px;right:20px;top:12px;box-shadow:-12px 8px 0 0 var(--moon)}
@@ -1700,17 +1700,18 @@ let saving=false,dirty=false,timer=null;
 function pubFor(gid){const P=pub(),habits={};for(const [k,h] of Object.entries(P.habits))if((h.groups||[]).includes(gid))habits[k]={...h,groups:[gid]};return{...P,habits,joined:[gid],code:(me.codes||{})[gid]||''}}
 let subs={},gstore={},retry={};
 function rebuild(){const M={},C=new Map(),G={};for(const [gid,st] of Object.entries(gstore)){if(st.g)G[gid]={...st.g,id:gid};for(const [uid,d] of Object.entries(st.m||{})){const p=M[uid];M[uid]=p?{...p,...d,habits:{...(p.habits||{}),...(d.habits||{})},joined:[...new Set([...(p.joined||[]),gid])]}:{...d,joined:[gid]}}for(const c of st.c||[])if(!C.has(c.id))C.set(c.id,c)}members=M;groups=G;cheers=[...C.values()].sort((a,b)=>(b.at||0)-(a.at||0))}
+const codeOk={};async function ensureCode(gid,g){if(!g||g.by!==myId||codeOk[gid])return;codeOk[gid]=1;try{if(typeof g.code==='string'&&g.code.length===6){const r=db.doc('codes/'+g.code);const x=await r.get();if(!x.exists)await r.set({gid,by:myId})}else{await gCode(gid)}}catch(e){codeOk[gid]=0}}
 let rbT=null;function upd(){clearTimeout(rbT);rbT=setTimeout(()=>{rebuild();loadNames();redeem();render()},60)}
 function unsub(gid){(subs[gid]||[]).forEach(f=>{try{f()}catch(x){}});delete subs[gid];delete gstore[gid]}
 function syncSubs(){if(local||!db||!myId)return;for(const gid of me.joined){if(subs[gid])continue;gstore[gid]={m:{},c:[],g:null};const fail=()=>{unsub(gid);upd();retry[gid]=(retry[gid]||0)+1;if(retry[gid]<4)setTimeout(syncSubs,1500*retry[gid])};
- subs[gid]=[db.doc('groups/'+gid).onSnapshot(x=>{if(!gstore[gid])return;gstore[gid].g=x.exists?x.data():null;upd()},fail),
+ subs[gid]=[db.doc('groups/'+gid).onSnapshot(x=>{if(!gstore[gid])return;gstore[gid].g=x.exists?x.data():null;ensureCode(gid,gstore[gid].g);upd()},fail),
  db.collection('groups/'+gid+'/m').onSnapshot(x=>{if(!gstore[gid])return;const o={};x.docs.forEach(d=>{if(d.exists)o[d.id]=d.data()});gstore[gid].m=o;retry[gid]=0;upd()},fail),
  db.collection('groups/'+gid+'/cheers').orderBy('at','desc').limit(300).onSnapshot(x=>{if(!gstore[gid])return;gstore[gid].c=x.docs.map(d=>({...d.data(),id:d.id,g:gid})).filter(c=>typeof c.to==='string'&&typeof c.from==='string');upd()},fail)]}
  for(const gid of Object.keys(subs))if(!me.joined.includes(gid)){unsub(gid);upd()}}
 const common=to=>{const j=members[to]?.joined||[];if(curGroup&&j.includes(curGroup)&&me.joined.includes(curGroup))return curGroup;return j.find(g=>me.joined.includes(g))||''};
 const cref=c=>db.doc('groups/'+c.g+'/cheers/'+c.id);
 function save(){dirty=true;clearTimeout(timer);timer=setTimeout(flush,350)}
-async function flush(){if(saving)return;saving=true;while(dirty){dirty=false;try{if(local){localStorage.setItem('tsuzuki',JSON.stringify(me))}else{await privRef.set(JSON.parse(JSON.stringify(me)));for(const gid of me.joined)await db.doc('groups/'+gid+'/m/'+myId).set(pubFor(gid));syncSubs()}}catch(e){console.error(e);toast('保存できませんでした。もう一度ためしてね');break}}saving=false}
+async function flush(){if(saving)return;saving=true;while(dirty){dirty=false;try{if(local){localStorage.setItem('tsuzuki',JSON.stringify(me))}else{await privRef.set(JSON.parse(JSON.stringify(me)));for(const gid of me.joined){try{await db.doc('groups/'+gid+'/m/'+myId).set(pubFor(gid))}catch(x){console.warn('group sync',gid,x)}}syncSubs()}}catch(e){console.error(e);toast('保存できませんでした。もう一度ためしてね');break}}saving=false}
 
 function loadNames(){if(!user?.profiles)return;const ids=new Set(Object.keys(members));cheers.forEach(c=>ids.add(c.from));if(myId)ids.add(myId);const need=[...ids].filter(i=>i&&!asked.has(i));if(!need.length)return;need.forEach(i=>asked.add(i));user.profiles(need).then(ps=>{for(const i of need)names[i]=ps?.[i]?.name||'';render()}).catch(()=>{})}
 
@@ -1800,7 +1801,7 @@ return `<div class="mh" style="--c:${c}"><div class="mht"><b>${ico(h)}${esc(h.ti
 const mdata=id=>id===myId?pub():(members[id]||{});
 
 function reqCard(){return `<section class="reqcard"><h2>使わせてほしいおねがい（${reqs.length}件）</h2>${reqs.map(r=>`<div class="req"><span><b>${esc(r.name||'名前なし')}</b><br><small>${esc(r.email||'')}</small></span><button class="btn acc b3 sm" data-act="reqok" data-id="${esc(r.id)}">許可する</button><button class="btn line b3 sm" data-act="reqno" data-id="${esc(r.id)}">見送る</button></div>`).join('')}</section>`}
-async function gCode(gid){const g=groups[gid];if(!g)return'';if(typeof g.code==='string'&&g.code.length===6)return g.code;if(g.by!==myId)return'';let c=mkCode();const used=new Set(Object.values(groups).map(x=>x.code));while(used.has(c))c=mkCode();try{await db.doc('groups/'+gid).set({name:g.name,by:g.by,at:g.at||Date.now(),webhook:g.webhook||'',code:c});await db.doc('codes/'+c).set({gid,by:myId});g.code=c;return c}catch(x){return''}}
+async function gCode(gid){const g=groups[gid]||gstore[gid]?.g;if(!g)return'';if(typeof g.code==='string'&&g.code.length===6){if(g.by===myId){try{const r=db.doc('codes/'+g.code);if(!(await r.get()).exists)await r.set({gid,by:myId})}catch(x){}}return g.code}if(g.by!==myId)return'';let c=mkCode();const used=new Set(Object.values(groups).map(x=>x.code));while(used.has(c))c=mkCode();try{await db.doc('groups/'+gid).set({name:g.name,by:g.by,at:g.at||Date.now(),webhook:g.webhook||'',code:c});await db.doc('codes/'+c).set({gid,by:myId});g.code=c;return c}catch(x){return''}}
 async function openGInvite(){const g=groups[curGroup];if(!g)return;const c=await gCode(curGroup);
 if(!c){openSheet('友達をさそう',`<p>このグループの招待コードは、グループを作った人（${esc(nameOf(g.by))}）がこの画面を開くと作られます。作った人に聞いてみてね。</p>`);return}
 const u=invUrl(c);openSheet('友達をさそう',`<p class="small mute" style="margin:0 0 8px">コードとリンクをまとめて送れます。開いた人は「${esc(g.name)}」に入れます。</p>
@@ -2275,6 +2276,8 @@ else{(async()=>{
  const DB={doc:mkDoc,collection:p=>mkColl(p)};
  window.rutiaSignOut=async()=>{try{localStorage.removeItem('rutia_local')}catch(e){}await A.signOut(auth);location.reload()};
  bOut.onclick=window.rutiaSignOut;
+ const inApp=/Discord|Line\/|Instagram|FBAN|FBAV|Twitter|MicroMessenger|KAKAOTALK|; wv\)/i.test(navigator.userAgent);
+ if(inApp){const w=document.createElement('div');w.className='inapp';w.innerHTML='<b>アプリの中のブラウザでは、ログインできないことがあります</b><span>右上か右下の「…」から「Safariで開く」「ブラウザで開く」を選んでね。うまくいかなければ、リンクをコピーして Safari や Chrome に貼り付けてください。</span><button class="b3" type="button" id="gCopy">このページのリンクをコピー</button>';bIn.before(w);$('gCopy').onclick=async()=>{let u=location.href;try{const c=localStorage.getItem('rutia_join');if(c&&!u.includes('g='))u=location.origin+location.pathname+'?g='+c}catch(x){}try{await navigator.clipboard.writeText(u);$('gCopy').textContent='コピーしました'}catch(x){prompt('このリンクをコピーしてね',u)}}}
  bIn.onclick=async()=>{msg.textContent='ログイン中…';try{await A.signInWithPopup(auth,prov)}catch(e){if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'){await A.signInWithRedirect(auth,prov)}else if(e.code==='auth/popup-closed-by-user'||e.code==='auth/cancelled-popup-request'){msg.textContent=''}else{msg.textContent='ログインできませんでした（'+e.code+'）'}}};
  try{await A.getRedirectResult(auth)}catch(e){}
  A.onAuthStateChanged(auth,async u=>{
