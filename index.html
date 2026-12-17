@@ -190,6 +190,10 @@ h3.coll{display:flex;align-items:center;gap:8px;margin:18px 0 10px;font-size:16p
 .thumb{width:100%;height:78px;border-radius:12px;background:#3a2f6b;display:block}
 .gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 20% 20%,#fff 0 1.2px,transparent 2px),radial-gradient(circle at 70% 30%,#fff9 0 1px,transparent 1.6px),radial-gradient(circle at 40% 70%,#fff9 0 1px,transparent 1.6px),linear-gradient(160deg,#7c5cff,#3a2794)}
 .gate[hidden]{display:none}
+.gate{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.gate.ret .obs,.gate.ret .obdots,.gate.ret .b3,.gate.ret .inapp{display:none!important}.gate.ret #gMsg:empty{display:none}.gate.ret .glogo{font-size:30px;margin-bottom:6px}.gate.ret .glogo svg{width:40px!important;height:40px!important;animation:obp 1.6s ease-in-out infinite}
+@media (max-height:760px){.gate{place-items:start center;padding:16px 20px}.gbox{gap:8px}.obv{width:150px;height:120px;border-radius:22px}.ob1{grid-template-columns:repeat(2,48px);gap:8px}.ob1 span{width:48px;height:44px;font-size:22px;border-radius:12px}.ob2 i{width:18px;height:18px}.ob2 i.t{width:28px;height:28px}.ob3 .win{width:60px;height:50px;top:14px}.ob3 .win svg{width:24px!important;height:24px!important}.ob3 span{font-size:24px;bottom:10px}.ob h2{font-size:18px;margin-top:6px}.ob p{font-size:13px;line-height:1.55}.glogo{font-size:18px}.gbox .b3{min-height:50px}}
+@media (max-height:620px){.ob p{display:none}.obv{width:130px;height:96px}.ob1 span{height:36px;width:44px}.obdots{margin:0}}
 .gbox{width:min(380px,100%);display:grid;gap:12px;justify-items:center;text-align:center;color:#fff}
 .glogo{display:flex;align-items:center;gap:6px;margin:0;font-size:22px;font-weight:900;letter-spacing:.04em}.glogo svg{width:28px!important;height:28px!important}
 .obs{width:100%;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:0}.obs::-webkit-scrollbar{display:none}
@@ -241,7 +245,7 @@ h3.coll{display:flex;align-items:center;gap:8px;margin:18px 0 10px;font-size:16p
 .hc-l{flex:1;display:flex;align-items:center;gap:12px;text-align:left;padding:6px;min-height:60px;border-radius:16px}
 .hc-i{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:color-mix(in srgb,var(--c) 16%,var(--panel))}.hc-i i{font-style:normal;font-weight:900;color:var(--c);font-size:20px}
 .hc-t{display:grid;min-width:0}.hc-t b{font-size:16px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hc-t small{font-size:12.5px;color:var(--sub);font-weight:700}.hc.on .hc-t small{color:color-mix(in srgb,var(--c) 70%,var(--ink))}
-.hc-ck{flex:none;width:54px;height:54px;border-radius:50%;border:3px solid color-mix(in srgb,var(--c) 70%,var(--line));display:grid;place-items:center;background:transparent;transition:transform .12s,background .2s}.hc-ck svg{width:28px;height:28px;opacity:.0;transition:opacity .2s}.hc-ck:not(:disabled):hover svg{opacity:.25}
+.hc-ck{flex:none;width:54px;height:54px;border-radius:50%;border:3px solid color-mix(in srgb,var(--c) 70%,var(--line));display:grid;place-items:center;background:transparent;transition:transform .12s,background .2s}.hc-ck svg{width:28px;height:28px;opacity:.0;transition:opacity .2s}@media (hover:hover){.hc-ck:not(:disabled):hover svg{opacity:.25}}
 .hc.on .hc-ck{background:var(--c);border-color:var(--c)}.hc.on .hc-ck svg{opacity:1}.hc-ck:active{transform:scale(.86)}.hc-ck:disabled{opacity:.4}
 .hcl.hint .hc:first-child .hc-ck{animation:hint 1.6s ease-in-out infinite;position:relative}.hcl.hint .hc:first-child .hc-ck:after{content:"ここを押す";position:absolute;top:-26px;right:-4px;white-space:nowrap;font-size:11px;font-weight:900;background:#ffc83d;color:#3b2a00;padding:2px 8px;border-radius:99px}
 @keyframes hint{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--c) 30%,transparent)}}
@@ -2272,6 +2276,8 @@ try{const q=new URLSearchParams(location.search),g=(q.get('g')||'').toUpperCase(
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 const V='10.12.2',B='https://www.gstatic.com/firebasejs/'+V+'/';
 const $=id=>document.getElementById(id),gate=$('gate'),msg=$('gMsg'),bIn=$('gLogin'),bLocal=$('gLocal'),bOut=$('gOut');
+try{if(localStorage.getItem('rutia_was')&&!new URLSearchParams(location.search).get('g'))gate.classList.add('ret')}catch(e){}
+setTimeout(()=>gate.classList.remove('ret'),8000);
 let started=false;
 function start(){if(started)return;started=true;gate.hidden=true;window.rutiaInit()}
 function startLocal(){try{localStorage.setItem('rutia_local','1')}catch(e){}window.claude={use:async n=>n==='downloads'?DL:null};start()}
@@ -2286,7 +2292,7 @@ let wantLocal=false;try{wantLocal=localStorage.getItem('rutia_local')==='1'}catc
 if(!firebaseConfig.apiKey){msg.textContent='Firebaseの設定がまだ入っていません。この端末だけで試せます。';window.claude={use:async n=>n==='downloads'?DL:null};if(wantLocal)startLocal()}
 else{(async()=>{
  const [{initializeApp},A,F]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
- const app=initializeApp(firebaseConfig),auth=A.getAuth(app),fs=F.initializeFirestore(app,{ignoreUndefinedProperties:true}),prov=new A.GoogleAuthProvider();
+ const app=initializeApp(firebaseConfig),auth=(()=>{try{return A.initializeAuth(app,{persistence:[A.indexedDBLocalPersistence,A.browserLocalPersistence],popupRedirectResolver:A.browserPopupRedirectResolver})}catch(e){return A.getAuth(app)}})(),fs=F.initializeFirestore(app,{ignoreUndefinedProperties:true}),prov=new A.GoogleAuthProvider();
  const wrap=s=>({id:s.id,exists:s.exists(),data:()=>s.exists()?s.data():undefined,metadata:s.metadata});
  const mkDoc=p=>{const r=F.doc(fs,p);return{id:r.id,path:p,get:async()=>wrap(await F.getDoc(r)),set:v=>F.setDoc(r,v),update:v=>F.updateDoc(r,v),delete:()=>F.deleteDoc(r),onSnapshot:(n,e)=>F.onSnapshot(r,s=>n(wrap(s)),e)}};
  const mkColl=(p,cons=[])=>{const c=F.collection(fs,p),q=()=>cons.length?F.query(c,...cons):c;return{path:p,doc:id=>mkDoc(id?p+'/'+id:F.doc(c).path),add:async v=>{const r=await F.addDoc(c,v);return{id:r.id}},
@@ -2294,21 +2300,22 @@ else{(async()=>{
   get:async()=>{const s=await F.getDocs(q());return{docs:s.docs.map(wrap),size:s.size,empty:s.empty}},
   onSnapshot:(n,e)=>F.onSnapshot(q(),s=>n({docs:s.docs.map(wrap),size:s.size,empty:s.empty,metadata:s.metadata,docChanges:()=>[]}),e)}};
  const DB={doc:mkDoc,collection:p=>mkColl(p)};
- window.rutiaSignOut=async()=>{try{localStorage.removeItem('rutia_local')}catch(e){}await A.signOut(auth);location.reload()};
+ window.rutiaSignOut=async()=>{try{localStorage.removeItem('rutia_local');localStorage.removeItem('rutia_was')}catch(e){}await A.signOut(auth);location.reload()};
  bOut.onclick=window.rutiaSignOut;
  const inApp=/Discord|Line\/|Instagram|FBAN|FBAV|Twitter|MicroMessenger|KAKAOTALK|; wv\)/i.test(navigator.userAgent);
  if(inApp){const w=document.createElement('div');w.className='inapp';w.innerHTML='<b>アプリの中のブラウザでは、ログインできないことがあります</b><span>右上か右下の「…」から「Safariで開く」「ブラウザで開く」を選んでね。うまくいかなければ、リンクをコピーして Safari や Chrome に貼り付けてください。</span><button class="b3" type="button" id="gCopy">このページのリンクをコピー</button>';bIn.before(w);$('gCopy').onclick=async()=>{let u=location.href;try{const c=localStorage.getItem('rutia_join');if(c&&!u.includes('g='))u=location.origin+location.pathname+'?g='+c}catch(x){}try{await navigator.clipboard.writeText(u);$('gCopy').textContent='コピーしました'}catch(x){prompt('このリンクをコピーしてね',u)}}}
  bIn.onclick=async()=>{msg.textContent='ログイン中…';try{await A.signInWithPopup(auth,prov)}catch(e){if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'){await A.signInWithRedirect(auth,prov)}else if(e.code==='auth/popup-closed-by-user'||e.code==='auth/cancelled-popup-request'){msg.textContent=''}else{msg.textContent='ログインできませんでした（'+e.code+'）'}}};
  try{await A.getRedirectResult(auth)}catch(e){}
  A.onAuthStateChanged(auth,async u=>{
-  if(!u){bIn.disabled=false;bOut.hidden=true;msg.textContent='';if(wantLocal)startLocal();return}
+  if(!u){gate.classList.remove('ret');try{localStorage.removeItem('rutia_was')}catch(e){}bIn.disabled=false;bOut.hidden=true;msg.textContent='';if(wantLocal)startLocal();return}
+  try{localStorage.setItem('rutia_was','1')}catch(e){}
   msg.textContent='確認中…';bIn.hidden=true;
   const email=(u.email||'').toLowerCase();
   const USER={id:async()=>u.uid,profiles:async ids=>Object.fromEntries(ids.map(i=>[i,{name:''}])),isOwner:async()=>email===OWNER_EMAIL.toLowerCase(),defaultName:(u.displayName||'').split(' ')[0]};
   try{localStorage.removeItem('rutia_local')}catch(e){}
   window.claude={use:async n=>n==='db'?DB:n==='user'?USER:n==='downloads'?DL:null};
   start()});
-})().catch(e=>{console.error(e);msg.textContent='読み込みに失敗しました。通信を確認してね（この端末だけでも試せます）'})}
+})().catch(e=>{console.error(e);gate.classList.remove('ret');msg.textContent='読み込みに失敗しました。通信を確認してね（この端末だけでも試せます）'})}
 </script>
 </body>
 </html>
